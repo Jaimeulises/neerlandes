@@ -284,10 +284,12 @@ export const IDS_FIJOS: Readonly<Record<string, string>> = {
  * lleva el siguiente número y se sube aquí; nunca se baja. Con RETIRADOS, garantiza que un código borrado no vuelve a
  * usarse para otra cosa: lo nuevo no hereda el historial ni lo revisado de lo que hubo antes.
  */
-export const ULTIMO_CODIGO: Readonly<Record<'O' | 'R' | 'V' | 'S' | 'P' | 'E' | 'T', number>> = { O: 64, R: 14, V: 58, S: 15, P: 128, E: 43, T: 33 };
+export const ULTIMO_CODIGO: Readonly<Record<'O' | 'R' | 'V' | 'S' | 'P' | 'E' | 'T' | 'G', number>> = { O: 97, R: 19, V: 58, S: 15, P: 128, E: 53, T: 38, G: 17 };
 
 /** Códigos de lo que ya no está: no se vuelven a usar, para que nada nuevo herede su historial ni su revisión. */
 export const RETIRADOS: readonly string[] = [
   // La pista general al escribir la frase con otras palabras: desde la fase 1, sin diagnóstico no se reintenta.
   'T28',
+  // Las relativas en lo que falta para B2: desde que se practican, ya no faltan.
+  'T16',
 ];

@@ -29,5 +29,6 @@ describe('audio grabado', () => {
     expect(lista.has(FRASE_DE_PRUEBA)).toBe(true);
     const otras = textosEnVozAlta(10, 5000).filter((t) => !lista.has(t));
     expect(otras).toEqual([]);
-  });
+    // Crea cada ejercicio miles de veces: con todas las frases pasa de los 5 segundos por defecto.
+  }, 30_000);
 });

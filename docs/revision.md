@@ -21,15 +21,16 @@ Qué mirar en cada tipo:
 
 | | Pendientes | Revisados | Minutos |
 |---|---|---|---|
-| Orden de la frase (O) | 64 | 0 | 58 |
-| Reglas (R) | 14 | 0 | 14 |
+| Orden de la frase (O) | 97 | 0 | 90 |
+| Reglas (R) | 19 | 0 | 20 |
 | Verbos (V) | 58 | 0 | 50 |
 | Verbos separables (S) | 15 | 0 | 12 |
 | Vocabulario (P) | 128 | 0 | 23 |
-| Explicaciones de errores (E) | 43 | 0 | 38 |
-| Otros textos de la app (T) | 32 | 0 | 10 |
-| **Fase 1: orden, verbos y pistas** | **196** | **0** | **173** |
-| **Total** | **354** | **0** | **205** |
+| Explicaciones de errores (E) | 53 | 0 | 48 |
+| Gramática para consultar (G) | 17 | 0 | 34 |
+| Otros textos de la app (T) | 36 | 0 | 11 |
+| **Fase 1: orden, verbos, pistas y gramática** | **261** | **0** | **255** |
+| **Total** | **423** | **0** | **288** |
 
 ## Lote O1 a O9, R1 a R2, E1, E12, E19, E33 (unos 14 minutos)
 
@@ -809,10 +810,10 @@ Se marca con: `npm run revisado -- O49-O59 R7-R8 E13-E14 E34 --lote 0b9c00a1`
 
 *Pista:* Empieza por «Als».
 
-## Lote O60 a O64, R9 a R12, R14, V1 a V3, E15 a E16 (unos 15 minutos)
+## Lote O60 a O71, R15, E15 a E16 (unos 15 minutos)
 
-Se marca con: `npm run revisado -- O60-O64 R9-R12 R14 V1-V3 E15-E16 --lote acf5f018`
-<!-- lote acf5f018: O60 e4f78262, O61 ef64eeb0, O62 b2ac7b9b, O63 9e581618, O64 6bcf0287, E15 0a65c09e, E16 3e8846cf, R9 9df0e699, R10 846101e1, R11 5d107eea, R12 5e1ab120, R14 d08bfa54, V1 6092a17e, V2 fa80c88a, V3 24cb10c9 -->
+Se marca con: `npm run revisado -- O60-O71 R15 E15-E16 --lote 9da22b16`
+<!-- lote 9da22b16: O60 e4f78262, O61 ef64eeb0, O62 b2ac7b9b, O63 9e581618, O64 6bcf0287, E15 0a65c09e, E16 3e8846cf, R15 624148a6, O65 d4970ccf, O66 fb7d364d, O67 72a28eda, O68 986a2624, O69 8313a1bf, O70 34ab007f, O71 88f932f2 -->
 
 ### Orden de la frase: Subordinada delante
 
@@ -887,6 +888,477 @@ Se marca con: `npm run revisado -- O60-O64 R9-R12 R14 V1-V3 E15-E16 --lote acf5f
 - **Después de «als», el verbo va al final.** «als» abre una subordinada, y en la subordinada el verbo conjugado («heb») se va al final: «als ik tijd heb». Lo dejaste en medio, como en inglés (“if I have time”).
   - *Pista antes del segundo intento:* Detrás de «als» has seguido el orden del inglés (“if I have time”). En esa parte de la frase, ¿dónde va el verbo conjugado?
 
+### Orden de la frase: Conectores
+
+> **R15.** Hay dos clases de conectores. «En», «maar», «of», «want» y «dus» unen dos frases principales y no cambian el orden: «want het regent». «Omdat», «dat», «als», «terwijl», «hoewel», «voordat», «nadat» y «zodat» abren una subordinada y mandan el verbo conjugado al final: «omdat het regent». Detrás de «dus» también puede ir el verbo: «dus gaan we».
+
+**O65.** Ik neem een jas mee, want het is koud.
+
+*También:*
+- Ik neem een jas mee omdat het koud is.
+
+*Español:* Me llevo un abrigo porque hace frío.
+
+*Pista:* Con «want».
+
+**O66.** Ik wil graag komen, maar ik heb geen tijd.
+
+*También:*
+- Ik zou graag komen, maar ik heb geen tijd.
+- Ik wil graag gaan, maar ik heb geen tijd.
+- Ik zou graag gaan, maar ik heb geen tijd.
+
+*Español:* Me gustaría ir, pero no tengo tiempo.
+
+*Pista:* Con «maar»; ir a un sitio con alguien es «komen».
+
+**O67.** Het regent, dus we blijven binnen.
+
+*También:*
+- Het regent, dus blijven we binnen.
+
+*Español:* Llueve, así que nos quedamos dentro.
+
+*Pista:* Con «dus».
+
+**O68.** Ik zet de verwarming aan omdat ik het koud heb.
+
+*También:*
+- Ik zet de verwarming aan, want ik heb het koud.
+
+*Español:* Enciendo la calefacción porque tengo frío.
+
+*Pista:* Con «omdat»; tener frío es «het koud hebben».
+
+**O69.** Ik lees de krant terwijl ik ontbijt.
+
+*También:*
+- Terwijl ik ontbijt, lees ik de krant.
+
+*Español:* Leo el periódico mientras desayuno.
+
+*Pista:* Con «terwijl».
+
+**O70.** We gaan wandelen hoewel het koud is.
+
+*También:*
+- Hoewel het koud is, gaan we wandelen.
+
+*Español:* Vamos a pasear aunque hace frío.
+
+*Pista:* Con «hoewel».
+
+**O71.** Ik bel je voordat de film begint.
+
+*También:*
+- Ik bel je op voordat de film begint.
+- Ik bel jou voordat de film begint.
+- Ik bel jou op voordat de film begint.
+- Voordat de film begint, bel ik je.
+- Voordat de film begint, bel ik je op.
+- Voordat de film begint, bel ik jou.
+- Voordat de film begint, bel ik jou op.
+
+*Español:* Te llamo antes de que empiece la película.
+
+*Pista:* Con «voordat».
+
+## Lote O72 a O79, R16 a R17, E46 a E47, E51 (unos 15 minutos)
+
+Se marca con: `npm run revisado -- O72-O79 R16-R17 E46-E47 E51 --lote 12df79d2`
+<!-- lote 12df79d2: O72 b5282398, E46 0fdd39e6, E51 983308b9, R16 6e6f4ab5, O73 e200858c, O74 93047ad9, O75 06baef66, O76 57c06d3c, O77 ae72f01c, O78 d705ddec, E47 45252a08, R17 bce7b98e, O79 0b0c0fb6 -->
+
+### Orden de la frase: Conectores
+
+**O72.** Ik spreek langzaam zodat iedereen het begrijpt.
+
+*También:*
+- Ik spreek langzaam zodat iedereen het snapt.
+- Ik praat langzaam zodat iedereen het begrijpt.
+- Ik praat langzaam zodat iedereen het snapt.
+
+*Español:* Hablo despacio para que todos lo entiendan.
+
+*Pista:* Con «zodat».
+
+### Explicaciones de errores: Conectores
+
+**E46.** Sobre O68: «Ik zet de verwarming aan omdat ik het koud heb.» → respuesta: «Ik zet de verwarming aan omdat ik heb het koud»
+
+- **Después de «omdat», el verbo va al final.** «omdat» abre una subordinada, y en la subordinada el verbo conjugado («heb») se va al final: «omdat ik het koud heb». Lo dejaste en medio, como en inglés (“because I am not well”).
+  - *Pista antes del segundo intento:* Detrás de «omdat» has seguido el orden del inglés (“because I am not well”). En esa parte de la frase, ¿dónde va el verbo conjugado?
+
+**E51.** Sobre O65: «Ik neem een jas mee, want het is koud.» → respuesta: «Ik neem een jas mee, want het koud is»
+
+- **Detrás de «want», el orden normal.** «want» une dos frases principales y no cambia nada: detrás va el sujeto y el verbo conjugado en segunda posición: «Ik neem een jas mee, want het is koud». El verbo se va al final solo con los que abren una subordinada («omdat, dat, als, terwijl…»).
+  - *Pista antes del segundo intento:* Has mandado el verbo al final, como con «omdat». ¿«want» abre una subordinada o une dos frases principales?
+
+### Orden de la frase: Futuro
+
+> **R16.** Para el futuro casi siempre basta el presente con una palabra de tiempo: «Morgen werk ik thuis». Para lo que vas a hacer, «gaan» + infinitivo; para prometer, predecir o proponer, «zullen» + infinitivo. Con los dos, el infinitivo se va al final, como con los modales.
+
+**O73.** Ik zal je morgen bellen.
+
+*También:*
+- Ik zal je morgen opbellen.
+- Ik zal jou morgen bellen.
+- Ik zal jou morgen opbellen.
+- Ik ga je morgen bellen.
+- Ik ga je morgen opbellen.
+- Ik ga jou morgen bellen.
+- Ik ga jou morgen opbellen.
+- Morgen zal ik je bellen.
+- Morgen zal ik je opbellen.
+- Morgen zal ik jou bellen.
+- Morgen zal ik jou opbellen.
+- Morgen ga ik je bellen.
+- Morgen ga ik je opbellen.
+- Morgen ga ik jou bellen.
+- Morgen ga ik jou opbellen.
+- Ik bel je morgen.
+- Ik bel je morgen op.
+- Ik bel jou morgen.
+- Ik bel jou morgen op.
+- Morgen bel ik je.
+- Morgen bel ik je op.
+- Morgen bel ik jou.
+- Morgen bel ik jou op.
+
+*Español:* Te llamaré mañana.
+
+*Pista:* Es una promesa: con «zullen».
+
+**O74.** Ik zal het niet vergeten.
+
+*También:*
+- Ik ga het niet vergeten.
+- Ik vergeet het niet.
+- Dat zal ik niet vergeten.
+- Dat vergeet ik niet.
+- Ik zal dat niet vergeten.
+- Ik vergeet dat niet.
+
+*Español:* No lo olvidaré.
+
+*Pista:* Es una promesa: con «zullen».
+
+**O75.** We gaan volgend jaar een huis kopen.
+
+*También:*
+- Volgend jaar gaan we een huis kopen.
+- We kopen volgend jaar een huis.
+- Volgend jaar kopen we een huis.
+
+*Español:* El año que viene vamos a comprar una casa.
+
+*Pista:* Con «gaan».
+
+**O76.** Het gaat morgen regenen.
+
+*También:*
+- Morgen gaat het regenen.
+- Het regent morgen.
+- Morgen regent het.
+
+*Español:* Mañana va a llover.
+
+*Pista:* Con «gaan».
+
+**O77.** Zullen we vanavond pizza bestellen?
+
+*También:*
+- Zullen we vanavond een pizza bestellen?
+- Zullen we vanavond pizza's bestellen?
+- Gaan we vanavond pizza bestellen?
+- Gaan we vanavond een pizza bestellen?
+- Gaan we vanavond pizza's bestellen?
+- Bestellen we vanavond pizza?
+- Bestellen we vanavond een pizza?
+
+*Español:* ¿Pedimos pizza esta noche?
+
+*Pista:* Es una propuesta: empieza por «Zullen we».
+
+**O78.** Ik ga na de zomer een nieuwe baan zoeken.
+
+*También:*
+- Ik ga na de zomer een andere baan zoeken.
+- Ik ga na de zomer nieuw werk zoeken.
+- Ik ga na de zomer ander werk zoeken.
+- Na de zomer ga ik een nieuwe baan zoeken.
+- Na de zomer ga ik een andere baan zoeken.
+- Na de zomer ga ik nieuw werk zoeken.
+- Na de zomer ga ik ander werk zoeken.
+- Ik zoek na de zomer een nieuwe baan.
+- Ik zoek na de zomer een andere baan.
+- Ik zoek na de zomer nieuw werk.
+- Ik zoek na de zomer ander werk.
+- Na de zomer zoek ik een nieuwe baan.
+- Na de zomer zoek ik een andere baan.
+- Na de zomer zoek ik nieuw werk.
+- Na de zomer zoek ik ander werk.
+
+*Español:* Después del verano voy a buscar un trabajo nuevo.
+
+*Pista:* Con «gaan».
+
+### Explicaciones de errores: Futuro
+
+**E47.** Sobre O73: «Ik zal je morgen bellen.» → respuesta: «Ik zal bellen je morgen»
+
+- **El infinitivo «bellen» va al final.** Con «zal», el infinitivo se va al final de la frase y todo lo demás queda en medio: «Ik zal je morgen bellen». En inglés va pegado al modal (“I want to buy a bike tomorrow”).
+  - *Pista antes del segundo intento:* Has dejado el infinitivo junto a «zal», como en inglés. Con un verbo así, ¿dónde va el infinitivo en neerlandés?
+
+### Orden de la frase: «Om … te»
+
+> **R17.** Para decir “para” + infinitivo se usa «om … te» + infinitivo: primero «om», después lo demás y al final «te» con el infinitivo: «Ik leer Nederlands om met mijn buren te praten». En inglés lo demás va detrás (“to talk with my neighbours”); en neerlandés, delante de «te». Con un separable, «te» va entre la partícula y el verbo: «om op te staan».
+
+**O79.** Ik spaar geld om een huis te kopen.
+
+*Español:* Ahorro dinero para comprar una casa.
+
+*Pista:* Con «om … te».
+
+## Lote O80 a O91, R18, E44, E52 a E53 (unos 14 minutos)
+
+Se marca con: `npm run revisado -- O80-O91 R18 E44 E52-E53 --lote 5e15a1f3`
+<!-- lote 5e15a1f3: O80 3cc1878a, O81 ecb8f704, O82 609babcf, O83 6ec281b4, O84 1de45718, E44 0fc279b5, E52 4256cc8a, E53 cc728c7f, R18 c1aef040, O85 c40760cd, O86 e1e3995d, O87 3edce763, O88 8e754075, O89 80ac6603, O90 91fee27c, O91 1c3278f8 -->
+
+### Orden de la frase: «Om … te»
+
+**O80.** Ik ga naar de sportschool om fit te worden.
+
+*También:*
+- Ik ga naar de gym om fit te worden.
+
+*Español:* Voy al gimnasio para ponerme en forma.
+
+*Pista:* Con «om … te»; ponerse en forma es «fit worden».
+
+**O81.** Ik bel mijn moeder om haar te feliciteren.
+
+*También:*
+- Ik bel mijn moeder op om haar te feliciteren.
+
+*Español:* Llamo a mi madre para felicitarla.
+
+*Pista:* Con «om … te».
+
+**O82.** We gaan naar Spanje om mijn familie te bezoeken.
+
+*También:*
+- We gaan naar Spanje om mijn familie op te zoeken.
+
+*Español:* Vamos a España para visitar a mi familia.
+
+*Pista:* Con «om … te».
+
+**O83.** Ik zet een wekker om vroeg op te staan.
+
+*También:*
+- Ik zet de wekker om vroeg op te staan.
+- Ik zet mijn wekker om vroeg op te staan.
+
+*Español:* Pongo un despertador para levantarme temprano.
+
+*Pista:* Con «om … te» y «opstaan».
+
+**O84.** Het is belangrijk om elke dag te oefenen.
+
+*También:*
+- Het is belangrijk om iedere dag te oefenen.
+
+*Español:* Es importante practicar todos los días.
+
+*Pista:* Con «om … te».
+
+### Explicaciones de errores: «Om … te»
+
+**E44.** Sobre O79: «Ik spaar geld om een huis te kopen.» → respuesta: «Ik spaar geld om te kopen een huis»
+
+- **Con «om … te», «te» y el infinitivo van al final.** Detrás de «om» va todo lo demás, y al final «te kopen»: «om een huis te kopen». Lo pusiste detrás, como en inglés (“to” + lo que se hace).
+  - *Pista antes del segundo intento:* Detrás de «om» has seguido el orden del inglés. Con «om … te», ¿qué va al final?
+
+**E52.** Sobre O83: «Ik zet een wekker om vroeg op te staan.» → respuesta: «Ik zet een wekker om vroeg te opstaan»
+
+- **Con un separable, «te» va en medio: «op te staan».** «opstaan» es separable, y «te» se mete entre la partícula y el verbo: «om vroeg op te staan». Igual que el «ge» del participio («opgestaan…»).
+  - *Pista antes del segundo intento:* «opstaan» es separable. ¿Dónde se mete «te» en un verbo así?
+
+**E53.** Sobre O79: «Ik spaar geld om een huis te kopen.» → respuesta: «Ik spaar geld om een huis kopen»
+
+- **Con «om», el infinitivo lleva «te».** Con «om» para decir “para”, el infinitivo del final va con «te» delante: «om een huis te kopen».
+  - *Pista antes del segundo intento:* Con «om» para decir “para”, al infinitivo le falta algo. ¿Qué lleva delante?
+
+### Orden de la frase: Relativas
+
+> **R18.** «Die» y «dat» son el “que” de “la mujer que…”. Con una palabra de «de» y con todos los plurales, «die»; con una palabra de «het» en singular, «dat», también con «een»: «een huis dat…». La relativa es una subordinada: su verbo conjugado se va al final («de vrouw die naast ons woont»).
+
+**O85.** Ik heb een vriend die in Utrecht woont.
+
+*Español:* Tengo un amigo que vive en Utrecht.
+
+*Pista:* Con «die».
+
+**O86.** We zoeken een appartement dat niet te duur is.
+
+*Español:* Buscamos un piso que no sea demasiado caro.
+
+*Pista:* Con «dat»: es «het appartement».
+
+**O87.** Ik heb nog de sleutels die je me hebt gegeven.
+
+*También:*
+- Ik heb de sleutels nog die je me hebt gegeven.
+- Ik heb de sleutels nog die je me gegeven hebt.
+- Ik heb de sleutels nog die je me gaf.
+- Ik heb de sleutels nog die jij me hebt gegeven.
+- Ik heb de sleutels nog die jij me gegeven hebt.
+- Ik heb de sleutels nog die jij me gaf.
+- Ik heb nog de sleutels die je me gegeven hebt.
+- Ik heb nog de sleutels die je me gaf.
+- Ik heb nog de sleutels die jij me hebt gegeven.
+- Ik heb nog de sleutels die jij me gegeven hebt.
+- Ik heb nog de sleutels die jij me gaf.
+
+*Español:* Todavía tengo las llaves que me diste.
+
+*Pista:* Con «die»: son las llaves.
+
+**O88.** Ik lees een boek dat over Amsterdam gaat.
+
+*Español:* Leo un libro que trata de Ámsterdam.
+
+*Pista:* Con «dat»: es «het boek»; tratar de es «gaan over».
+
+**O89.** We hebben buren die ons altijd helpen.
+
+*Español:* Tenemos vecinos que siempre nos ayudan.
+
+*Pista:* Con «die».
+
+**O90.** Waar is het cadeau dat ik voor je heb gekocht?
+
+*También:*
+- Waar is het cadeau dat ik voor je gekocht heb?
+- Waar is het cadeau dat ik voor je kocht?
+- Waar is het cadeau dat ik voor jou heb gekocht?
+- Waar is het cadeau dat ik voor jou gekocht heb?
+- Waar is het cadeau dat ik voor jou kocht?
+
+*Español:* ¿Dónde está el regalo que te compré?
+
+*Pista:* Con «dat»: es «het cadeau».
+
+**O91.** Ken je de man die daar staat?
+
+*También:*
+- Ken jij de man die daar staat?
+
+*Español:* ¿Conoces al hombre que está allí?
+
+*Pista:* Con «die»; está de pie: «staan».
+
+## Lote O92 a O97, R19, E45, E48 a E50 (unos 11 minutos)
+
+Se marca con: `npm run revisado -- O92-O97 R19 E45 E48-E50 --lote 608e302a`
+<!-- lote 608e302a: E45 f9740d66, E49 6b963011, E50 99122151, R19 4a7b26d9, O92 9b5bdd9f, O93 95ed04bb, O94 ae254114, O95 5aece482, O96 068ff06c, O97 54ca1b68, E48 93f1a496 -->
+
+### Explicaciones de errores: Relativas
+
+**E45.** Sobre O85: «Ik heb een vriend die in Utrecht woont.» → respuesta: «Ik heb een vriend die woont in Utrecht»
+
+- **Después de «die», el verbo va al final.** «die» abre una subordinada, y en la subordinada el verbo conjugado («woont») se va al final: «die in utrecht woont». Lo dejaste en medio, como en inglés.
+  - *Pista antes del segundo intento:* Detrás de «die» has seguido el orden del inglés. En esa parte de la frase, ¿dónde va el verbo conjugado?
+
+**E49.** Sobre O86: «We zoeken een appartement dat niet te duur is.» → respuesta: «We zoeken een appartement die niet te duur is»
+
+- **Aquí va «dat», no «die».** «appartement» es una palabra de «het» en singular, así que el relativo es «dat», también con «een» delante: «We zoeken een appartement dat niet te duur is».
+  - *Pista antes del segundo intento:* ¿«die» o «dat»? Mira la palabra a la que se refiere, «appartement»: ¿es de «de», de «het» o un plural?
+
+**E50.** Sobre O87: «Ik heb nog de sleutels die je me hebt gegeven.» → respuesta: «Ik heb nog de sleutels dat je me hebt gegeven»
+
+- **Aquí va «die», no «dat».** «sleutels» es una palabra de «de» o un plural, así que el relativo es «die»: «Ik heb nog de sleutels die je me hebt gegeven». «Dat» solo va con una palabra de «het» en singular.
+  - *Pista antes del segundo intento:* ¿«die» o «dat»? Mira la palabra a la que se refiere, «sleutels»: ¿es de «de», de «het» o un plural?
+
+### Orden de la frase: «Er»
+
+> **R19.** Para decir “hay” se usa «er is» con una cosa y «er zijn» con varias: «Er is nog tijd», «Er zijn twee problemen». Como en inglés “there is”, pero con el verbo en segunda posición: si empiezas por otra cosa, «er» va justo detrás del verbo («Vandaag is er markt»). Con una cosa que está de pie o tumbada se dice a menudo «er staat» o «er ligt». «Er» también es “allí” para un sitio ya dicho: «Amsterdam? Ik woon er al jaren».
+
+**O92.** Er is een probleem met de trein.
+
+*Español:* Hay un problema con el tren.
+
+*Pista:* Con «er».
+
+**O93.** Er zijn veel toeristen in de stad.
+
+*También:*
+- In de stad zijn er veel toeristen.
+- In de stad zijn veel toeristen.
+- Er zijn in de stad veel toeristen.
+
+*Español:* Hay muchos turistas en la ciudad.
+
+*Pista:* Con «er».
+
+**O94.** Morgen is er een feest bij ons thuis.
+
+*También:*
+- Morgen is er een feest bij ons.
+- Morgen is er een feestje bij ons thuis.
+- Morgen is er een feestje bij ons.
+- Er is morgen een feest bij ons thuis.
+- Er is morgen een feest bij ons.
+- Er is morgen een feestje bij ons thuis.
+- Er is morgen een feestje bij ons.
+
+*Español:* Mañana hay una fiesta en nuestra casa.
+
+*Pista:* Empieza por «Morgen».
+
+**O95.** Er staat een fiets voor de deur.
+
+*También:*
+- Voor de deur staat een fiets.
+
+*Español:* Hay una bici delante de la puerta.
+
+*Pista:* Con «er» y «staan».
+
+**O96.** Is er nog koffie?
+
+*También:*
+- Is er nog wat koffie?
+- Hebben we nog koffie?
+
+*Español:* ¿Queda café?
+
+*Pista:* Con «er» y «nog».
+
+**O97.** Ik werk er sinds maart.
+
+*También:*
+- Ik werk daar sinds maart.
+- Sinds maart werk ik er.
+- Sinds maart werk ik daar.
+- Daar werk ik sinds maart.
+
+*Español:* Trabajo allí desde marzo.
+
+*Pista:* Allí es «er».
+
+### Explicaciones de errores: «Er»
+
+**E48.** Sobre O94: «Morgen is er een feest bij ons thuis.» → respuesta: «Morgen er is een feest bij ons thuis»
+
+- **Tras «morgen», el verbo va antes que el sujeto.** Empezaste por «morgen», así que eso ocupa la primera posición: el verbo («is») va segundo y el sujeto («er») justo detrás: «Morgen is er een feest bij ons thuis». En inglés el sujeto iría delante del verbo (como en “Tomorrow I go”); por eso sale así.
+  - *Pista antes del segundo intento:* Has empezado por «morgen» y has seguido con el sujeto, como en inglés. ¿Qué cambia en neerlandés cuando la frase no empieza por el sujeto?
+
+## Lote R9 a R12, R14, V1 a V10 (unos 14 minutos)
+
+Se marca con: `npm run revisado -- R9-R12 R14 V1-V10 --lote c32d8f7e`
+<!-- lote c32d8f7e: R9 9df0e699, R10 846101e1, R11 5d107eea, R12 5e1ab120, R14 d08bfa54, V1 6092a17e, V2 fa80c88a, V3 24cb10c9, V4 19535a26, V5 6f0c3e82, V6 a168a57f, V7 f96d641b, V8 20533138, V9 95ab97b9, V10 44526a8c -->
+
 ### Verbos
 
 > **R9.** **Presente.** En los regulares: «ik» + raíz; «jij», «hij» y «zij» + raíz + t (si la raíz ya acaba en t, no se añade otra: «hij zet»); en plural, el infinitivo. Si el sujeto «jij» o «je» va detrás del verbo, sin -t: «speel jij?». Los irregulares («zijn, hebben, kunnen, mogen…») tienen formas propias.
@@ -919,13 +1391,6 @@ Se marca con: `npm run revisado -- O60-O64 R9-R12 R14 V1-V3 E15-E16 --lote acf5f
 - En español: preparo, preparas, prepara, preparamos, preparáis, preparan + «el desayuno». La pregunta: «¿Preparas el desayuno?»
 - Perfectum: heeft gemaakt. «Ik heb een fout gemaakt.» He cometido un error.
 - Pasado: maakte, maakten. «Mijn moeder maakte altijd paella.» Mi madre siempre hacía paella.
-
-## Lote V4 a V19 (unos 14 minutos)
-
-Se marca con: `npm run revisado -- V4-V19 --lote 9710949b`
-<!-- lote 9710949b: V4 19535a26, V5 6f0c3e82, V6 a168a57f, V7 f96d641b, V8 20533138, V9 95ab97b9, V10 44526a8c, V11 fddcf7af, V12 2d8afa3a, V13 4dc2ae40, V14 46681803, V15 4c953f6f, V16 6203612b, V17 592c8574, V18 273b1bc3, V19 e069a8ab -->
-
-### Verbos
 
 **V4. praten**: hablar, charlar
 
@@ -970,6 +1435,13 @@ Se marca con: `npm run revisado -- V4-V19 --lote 9710949b`
 - Presente: ik speel, jij speelt, hij speelt, wij, jullie, zij spelen. «Ik speel met de kinderen.» «Speel jij met de kinderen?»
 - En español: juego, juegas, juega, jugamos, jugáis, juegan + «con los niños». La pregunta: «¿Juegas con los niños?»
 - Perfectum: heeft gespeeld. «De kinderen hebben de hele middag buiten gespeeld.» Los niños han jugado fuera toda la tarde.
+
+## Lote V11 a V25 (unos 14 minutos)
+
+Se marca con: `npm run revisado -- V11-V25 --lote b0ef693d`
+<!-- lote b0ef693d: V11 fddcf7af, V12 2d8afa3a, V13 4dc2ae40, V14 46681803, V15 4c953f6f, V16 6203612b, V17 592c8574, V18 273b1bc3, V19 e069a8ab, V20 5b4e44a4, V21 94344ac7, V22 6dc2c55c, V23 9c76f3fc, V24 618a5c48, V25 9b02ef12 -->
+
+### Verbos
 
 **V11. bellen**: llamar por teléfono
 
@@ -1020,13 +1492,6 @@ Se marca con: `npm run revisado -- V4-V19 --lote 9710949b`
 - Perfectum: heeft gehad. «Ik heb vorige week griep gehad.» La semana pasada tuve gripe. También: «Vorige week heb ik griep gehad.»
 - Pasado: had, hadden. «Vroeger had ik een hond.» Antes tenía un perro. También: «Ik had vroeger een hond.»
 
-## Lote V20 a V33 (unos 14 minutos)
-
-Se marca con: `npm run revisado -- V20-V33 --lote c3d8c4b4`
-<!-- lote c3d8c4b4: V20 5b4e44a4, V21 94344ac7, V22 6dc2c55c, V23 9c76f3fc, V24 618a5c48, V25 9b02ef12, V26 ec844090, V27 a015f615, V28 804f0c5e, V29 24a5ba01, V30 12eb31c7, V31 fb00d6d3, V32 3ea47efa, V33 3ceec994 -->
-
-### Verbos
-
 **V20. gaan**: ir
 
 - Presente: ik ga, jij gaat, hij gaat, wij, jullie, zij gaan. «Ik ga naar huis.» «Ga jij naar huis?»
@@ -1068,6 +1533,13 @@ Se marca con: `npm run revisado -- V20-V33 --lote c3d8c4b4`
 - En español: sé, sabes, sabe, sabemos, sabéis, saben + «la respuesta». La pregunta: «¿Sabes la respuesta?»
 - Perfectum: heeft geweten. «Ik heb het altijd geweten.» Siempre lo he sabido.
 - Pasado: wist, wisten. «Dat wist ik niet.» Eso no lo sabía. También: «Ik wist dat niet.»
+
+## Lote V26 a V41 (unos 14 minutos)
+
+Se marca con: `npm run revisado -- V26-V41 --lote a4491af6`
+<!-- lote a4491af6: V26 ec844090, V27 a015f615, V28 804f0c5e, V29 24a5ba01, V30 12eb31c7, V31 fb00d6d3, V32 3ea47efa, V33 3ceec994, V34 f33f1eed, V35 1924e733, V36 e4fc06f9, V37 1c0f446d, V38 5d2693a1, V39 6266b305, V40 e2798c9e, V41 69342a5a -->
+
+### Verbos
 
 **V26. willen**: querer
 
@@ -1121,13 +1593,6 @@ Se marca con: `npm run revisado -- V20-V33 --lote c3d8c4b4`
 - Perfectum: heeft geslapen. «Ik heb slecht geslapen.» He dormido mal.
 - Pasado: sliep, sliepen. «De baby sliep de hele nacht.» El bebé durmió toda la noche.
 
-## Lote V34 a V52 (unos 15 minutos)
-
-Se marca con: `npm run revisado -- V34-V52 --lote 987d8c47`
-<!-- lote 987d8c47: V34 f33f1eed, V35 1924e733, V36 e4fc06f9, V37 1c0f446d, V38 5d2693a1, V39 6266b305, V40 e2798c9e, V41 69342a5a, V42 bf984573, V43 3c1e5e36, V44 bdd0fd08, V45 405d5629, V46 2cc2627b, V47 185f6176, V48 379ade82, V49 12bde102, V50 7afdbdcf, V51 2c13eab9, V52 fb098470 -->
-
-### Verbos
-
 **V34. lezen**: leer
 
 - Presente: ik lees, jij leest, hij leest, wij, jullie, zij lezen. «Ik lees de krant.» «Lees jij de krant?»
@@ -1177,6 +1642,13 @@ Se marca con: `npm run revisado -- V34-V52 --lote 987d8c47`
 - Presente (solo sale como opción mala en el pasado): ik blijf, jij blijft, hij blijft, wij, jullie, zij blijven.
 - Perfectum: is gebleven. «We zijn de hele dag thuis gebleven.» Nos hemos quedado en casa todo el día.
 - Pasado: bleef, bleven. «We bleven tot middernacht.» Nos quedamos hasta medianoche.
+
+## Lote V42 a V58, E24 a E26, T30, T33 (unos 15 minutos)
+
+Se marca con: `npm run revisado -- V42-V58 E24-E26 T30 T33 --lote 44d0ef41`
+<!-- lote 44d0ef41: V42 bf984573, V43 3c1e5e36, V44 bdd0fd08, V45 405d5629, V46 2cc2627b, V47 185f6176, V48 379ade82, V49 12bde102, V50 7afdbdcf, V51 2c13eab9, V52 fb098470, V53 043c74ad, V54 57719715, V55 b6e09333, V56 188b3123, V57 ea435e1a, V58 70692600, T30 eebf8989, T33 c50c7089, E24 3445d3e3, E25 63cf5007, E26 1831fa99 -->
+
+### Verbos
 
 **V42. beginnen**: empezar
 
@@ -1238,13 +1710,6 @@ Se marca con: `npm run revisado -- V34-V52 --lote 987d8c47`
 - Pasado: zei, zeiden. «Hij zei dat hij moe was.» Dijo que estaba cansado.
 - Nota: El participio es regular (ge + «zeg» + d); lo irregular es el pasado: «zei, zeiden».
 
-## Lote R13, V53 a V58, S1, E24 a E29, E36 a E39, T30, T33 (unos 15 minutos)
-
-Se marca con: `npm run revisado -- R13 V53-V58 S1 E24-E29 E36-E39 T30 T33 --lote 79b41a93`
-<!-- lote 79b41a93: V53 043c74ad, V54 57719715, V55 b6e09333, V56 188b3123, V57 ea435e1a, V58 70692600, T30 eebf8989, T33 c50c7089, E24 3445d3e3, E25 63cf5007, E26 1831fa99, E27 a3973f67, E28 caf4d928, E29 e7607390, E36 b733e7ca, E37 2e0f892e, E38 69404de0, E39 33dd9b51, R13 cc813e87, S1 7b29ff1a -->
-
-### Verbos
-
 **V53. liggen**: estar tumbado, estar (algo plano)
 
 - Presente (solo sale como opción mala en el pasado): ik lig, jij ligt, hij ligt, wij, jullie, zij liggen.
@@ -1295,6 +1760,13 @@ Se marca con: `npm run revisado -- R13 V53-V58 S1 E24-E29 E36-E39 T30 T33 --lote
 - **«maakten» no: «maakte».** Con «mijn moeder» (singular), el pasado va sin -n: «maakte». La -n es para el plural («wij, jullie, zij»).
   - *Pista antes del segundo intento:* Mira el sujeto: «mijn moeder». En pasado simple, ¿en qué se distingue el singular del plural?
 
+## Lote R13, S1 a S8, E27 a E29, E36 a E39 (unos 15 minutos)
+
+Se marca con: `npm run revisado -- R13 S1-S8 E27-E29 E36-E39 --lote f03a694e`
+<!-- lote f03a694e: E27 a3973f67, E28 caf4d928, E29 e7607390, E36 b733e7ca, E37 2e0f892e, E38 69404de0, E39 33dd9b51, R13 cc813e87, S1 7b29ff1a, S2 293ea41c, S3 3d49cd1f, S4 8dab7bde, S5 1a0b321e, S6 ec13af61, S7 92b096a3, S8 e52737a5 -->
+
+### Explicaciones de errores: verbos
+
 **E27.** Sobre V2: «Toen woonden we in Madrid.» → respuesta: «Toen woonten we in Madrid»
 
 - **«woonten» no: «woonden».** En los regulares, -te o -de sale de la misma regla que el participio, «’t kofschip»: si en el infinitivo de «wonen» va t, k, f, s, ch o p delante de -en, -te; si no, -de. Aquí: «woonden».
@@ -1339,13 +1811,6 @@ Se marca con: `npm run revisado -- R13 V53-V58 S1 E24-E29 E36-E39 T30 T33 --lote
 - Presente: «Ik bel je vanavond op.» Te llamo esta noche. También: «Vanavond bel ik je op.», «Ik bel jou vanavond op.», «Vanavond bel ik jou op.»
 - Perfectum: heeft opgebeld. «Ik heb je gisteren opgebeld.» Te llamé ayer.
 
-## Lote S2 a S15, P1 a P6, E35, T26 a T27, T29, T31 a T32 (unos 15 minutos)
-
-Se marca con: `npm run revisado -- S2-S15 P1-P6 E35 T26-T27 T29 T31-T32 --lote 4d226554`
-<!-- lote 4d226554: S2 293ea41c, S3 3d49cd1f, S4 8dab7bde, S5 1a0b321e, S6 ec13af61, S7 92b096a3, S8 e52737a5, S9 b1e00f88, S10 b6b46ba1, S11 dbc6d521, S12 07016c0d, S13 1f51dda8, S14 1d568b43, S15 362f8576, E35 d97a5e9a, T26 9734e6a1, T27 f15130a3, T29 73177f3a, T31 20edef6e, T32 1f0f72a7, P1 6a78dfc8, P2 41467e46, P3 412b2f4a, P4 96cdd512, P5 cd35db6f, P6 67da2851 -->
-
-### Verbos separables
-
 **S2. opstaan**: levantarse
 
 - Presente: «Ik sta elke dag om zeven uur op.» Me levanto todos los días a las siete. También: «Elke dag sta ik om zeven uur op.», «Ik sta iedere dag om zeven uur op.», «Iedere dag sta ik om zeven uur op.», «Ik sta elke dag op om zeven uur.», «Ik sta iedere dag op om zeven uur.», «Elke dag sta ik op om zeven uur.», «Iedere dag sta ik op om zeven uur.», «Om zeven uur sta ik elke dag op.», «Om zeven uur sta ik iedere dag op.»
@@ -1380,6 +1845,13 @@ Se marca con: `npm run revisado -- S2-S15 P1-P6 E35 T26-T27 T29 T31-T32 --lote 4
 
 - Presente: «We spreken morgen af.» Quedamos mañana. También: «Morgen spreken we af.»
 - Perfectum: heeft afgesproken. «We hebben om zes uur afgesproken.» Hemos quedado a las seis.
+
+## Lote S9 a S15, E35, T26 a T27, T29, G1 a G3 (unos 13 minutos)
+
+Se marca con: `npm run revisado -- S9-S15 E35 T26-T27 T29 G1-G3 --lote 1a73e5ce`
+<!-- lote 1a73e5ce: S9 b1e00f88, S10 b6b46ba1, S11 dbc6d521, S12 07016c0d, S13 1f51dda8, S14 1d568b43, S15 362f8576, E35 d97a5e9a, T26 9734e6a1, T27 f15130a3, T29 73177f3a, G1 ab3db3bf, G2 b0694671, G3 f15dc2b1 -->
+
+### Verbos separables
 
 **S9. opruimen**: ordenar, recoger
 
@@ -1429,6 +1901,258 @@ Se marca con: `npm run revisado -- S2-S15 P1-P6 E35 T26-T27 T29 T31-T32 --lote 4
 - **T27** (Pista del primer fallo al escribir la frase con las palabras buenas en otro orden): Tienes las palabras buenas, pero no en su sitio. Empieza por el verbo conjugado: ¿qué tipo de frase es, y dónde va el verbo en ella?
 - **T29** (Pista del primer fallo al completar una forma): Esa forma no es la buena. Revisa cómo se escribe y si va con este sujeto y en este tiempo.
 
+### Gramática para consultar
+
+**G1. El verbo en segunda posición**
+
+En la frase principal, el verbo conjugado va siempre en segunda posición. Si la frase no empieza por el sujeto (empieza por un cuándo, un dónde, «daarom» o una subordinada), el sujeto pasa detrás del verbo. Para empezar así sirven «daarom» (por eso), «om die reden» (por esa razón), «in het algemeen» (en general) y «in ieder geval» (en cualquier caso).
+
+*Ejemplos:*
+- Ik heb honger. (Tengo hambre.)
+- Daarom heb ik honger. (Por eso tengo hambre.)
+- Vandaag heb ik honger. (Hoy tengo hambre.)
+- In het algemeen eet ik om zeven uur. (En general ceno a las siete.)
+
+*Ojo:* En inglés se dice “Today I am hungry”, con el sujeto delante del verbo. En neerlandés, si la frase empieza por «vandaag», el verbo va antes que el sujeto.
+
+**G2. Dos verbos: el segundo, al final**
+
+Con «willen», «kunnen», «moeten», «mogen», «gaan» o «zullen», ese verbo va conjugado en segunda posición y el infinitivo se va al final de la frase: sujeto, verbo conjugado, lo demás e infinitivo.
+
+*Ejemplos:*
+- Ik wil Nederlands leren. (Quiero aprender neerlandés.)
+- Ik kan met haar praten. (Puedo hablar con ella.)
+- Ik moet morgen werken. (Mañana tengo que trabajar.)
+
+*Ojo:* En inglés el infinitivo va pegado al modal (“I must work tomorrow”). En neerlandés, todo lo demás queda en medio y el infinitivo cierra la frase.
+
+**G3. Para + infinitivo: «om … te»**
+
+Para decir para qué: «om», después lo demás y al final «te» con el infinitivo. Con un verbo separable, «te» va entre la partícula y el verbo («om op te staan»). También va detrás de algunos adjetivos: «Het is leuk om…», «Is het mogelijk om…?».
+
+*Ejemplos:*
+- Ik leer Nederlands om met mijn buren te praten. (Aprendo neerlandés para hablar con mis vecinos.)
+- Is het mogelijk om hier te pinnen? (¿Se puede pagar aquí con tarjeta?)
+- Ik ga proberen om het vandaag af te maken. (Voy a intentar terminarlo hoy.)
+
+*Ojo:* En inglés lo demás va detrás (“to talk with my neighbours”). En neerlandés va entre «om» y «te»: «om met mijn buren te praten».
+
+## Lote G4 a G10 (unos 15 minutos)
+
+Se marca con: `npm run revisado -- G4-G10 --lote b81ba5a6`
+<!-- lote b81ba5a6: G4 8c4c76ae, G5 1d479747, G6 d4d76aa1, G7 02c4f28b, G8 ff7fade9, G9 bf2d2aad, G10 613ecce9 -->
+
+### Gramática para consultar
+
+**G4. Subordinadas: el verbo al final**
+
+Estas palabras abren una subordinada y mandan el verbo conjugado al final: «omdat» (porque), «dat» (que), «als» (si, cuando), «wanneer» (cuando), «terwijl» (mientras), «hoewel» (aunque), «voordat» (antes de que), «nadat» (después de que), «zodat» (para que, de modo que) y «of» (si, como en “no sé si viene”). Si hay dos verbos, los dos van juntos al final.
+
+*Ejemplos:*
+- Ik ben moe. (Estoy cansado.)
+- Ik ga naar huis omdat ik moe ben. (Me voy a casa porque estoy cansado.)
+- Ik denk dat hij Nederlands spreekt. (Creo que habla neerlandés.)
+- Ik oefen elke dag omdat ik Nederlands wil leren. (Practico cada día porque quiero aprender neerlandés.)
+
+*Ojo:* «Als» es “si” y también “cuando” para lo que se repite o lo que va a pasar; «wanneer» también es “cuando”, algo más formal. En las preguntas, «wanneer» es “¿cuándo?” («Wanneer kom je?») y ahí no manda el verbo al final.
+
+**G5. Empezar por la subordinada**
+
+Si la frase empieza por la subordinada, se juntan dos reglas: dentro de la subordinada el verbo va al final, y la subordinada entera ocupa la primera posición, así que la principal sigue con su verbo y después el sujeto.
+
+*Ejemplos:*
+- Omdat ik moe ben, ga ik naar huis. (Como estoy cansado, me voy a casa.)
+- Als ik tijd heb, kom ik morgen. (Si tengo tiempo, vengo mañana.)
+
+*Ojo:* Detrás de la coma, primero el verbo y después el sujeto: «…, ga ik».
+
+**G6. Conectores: los que cambian el orden y los que no**
+
+Hay dos grupos. Los que unen dos frases principales no cambian el orden: «en» (y), «maar» (pero), «of» (o), «want» (porque) y «dus» (así que; detrás de «dus» puede ir también el verbo: «dus ga ik»). Los que abren una subordinada mandan el verbo al final: «omdat», «dat», «als», «terwijl», «hoewel» y los demás del tema de las subordinadas. «Want» y «omdat» dicen lo mismo: solo cambia el orden.
+
+*Ejemplos:*
+- Ik ben moe, maar ik ga toch werken. (Estoy cansado, pero voy a trabajar igualmente.)
+- Ik blijf thuis, want ik ben moe. (Me quedo en casa porque estoy cansado.)
+- Ik blijf thuis omdat ik moe ben. (Me quedo en casa porque estoy cansado.)
+
+**G7. Pasado simple (imperfectum)**
+
+Es el “I went, I worked” del inglés. Los regulares hacen raíz + «-te» o «-de» en singular y «-ten» o «-den» en plural. Si delante de «-en» en el infinitivo va t, k, f, s, ch o p (las consonantes de «’t kofschip»), «-te»; si no, «-de». Los irregulares hay que aprenderlos.
+
+*Ejemplos:*
+- Gisteren werkte ik tot zes uur. (Ayer trabajé hasta las seis.)
+- Vroeger woonden we in Madrid. (Antes vivíamos en Madrid.)
+
+*Tabla (Infinitivo · Singular · Plural):*
+- «werken» · «werkte» · «werkten»
+- «maken» · «maakte» · «maakten»
+- «wonen» · «woonde» · «woonden»
+- «spelen» · «speelde» · «speelden»
+- «zijn» · «was» · «waren»
+- «hebben» · «had» · «hadden»
+- «gaan» · «ging» · «gingen»
+- «komen» · «kwam» · «kwamen»
+- «zien» · «zag» · «zagen»
+- «krijgen» · «kreeg» · «kregen»
+- «denken» · «dacht» · «dachten»
+
+*Ojo:* Al hablar de lo que has hecho es más normal el perfectum («Ik heb gewerkt»). El pasado simple sale sobre todo al contar una historia y con «was» y «had».
+
+**G8. Perfectum: «hebben» o «zijn» + participio**
+
+«Hebben» o «zijn» va conjugado en segunda posición y el participio, al final. Casi todos van con «hebben»; con «zijn» van los verbos de ir a un sitio y de cambio de estado («gaan», «komen», «worden», «blijven», «opstaan»…). El participio regular es «ge» + raíz + «t» o «d», con la misma regla de «’t kofschip»; si la raíz ya acaba en t o d, no se añade otra.
+
+*Ejemplos:*
+- Ik heb veel gewerkt. (He trabajado mucho.)
+- Ik heb haar gezien. (La he visto.)
+- Ik ben naar huis gegaan. (Me he ido a casa.)
+
+*Tabla (Infinitivo · Participio · Con):*
+- «werken» · «gewerkt» · «hebben»
+- «maken» · «gemaakt» · «hebben»
+- «wonen» · «gewoond» · «hebben»
+- «praten» · «gepraat» · «hebben»
+- «gaan» · «gegaan» · «zijn»
+- «komen» · «gekomen» · «zijn»
+- «worden» · «geworden» · «zijn»
+
+*Ojo:* En inglés el participio va pegado al auxiliar (“I have worked a lot”). En neerlandés se va al final: «Ik heb gisteren veel gewerkt».
+
+**G9. Futuro**
+
+El neerlandés casi no necesita un futuro especial. Lo más normal es el presente con una palabra de tiempo. Para lo que vas a hacer, «gaan» + infinitivo. Para prometer, predecir o proponer, «zullen» + infinitivo, que no equivale siempre al futuro del español. Para empezar, presente o «gaan» + infinitivo.
+
+*Ejemplos:*
+- Morgen werk ik thuis. (Mañana trabajo desde casa.)
+- Ik ga morgen werken. (Mañana voy a trabajar.)
+- Ik zal je helpen. (Te ayudaré.)
+
+**G10. Verbos separables**
+
+Muchos verbos llevan delante una partícula («op», «aan», «mee», «uit», «terug», «af»…). En la frase principal se separa y la partícula se va al final. Con un modal o en una subordinada va junta, al final. En el participio, «ge» va en medio, y con «om … te», «te» también.
+
+*Ejemplos:*
+- Ik sta om zeven uur op. (Me levanto a las siete.)
+- Ik wil om zeven uur opstaan. (Quiero levantarme a las siete.)
+- Ik ben moe omdat ik om zes uur opsta. (Estoy cansado porque me levanto a las seis.)
+- Ik ben om zeven uur opgestaan. (Me he levantado a las siete.)
+
+*Tabla (Muy frecuentes · Significado):*
+- «aankomen» · llegar
+- «meenemen» · llevarse, traer
+- «uitgaan» · salir (por la noche)
+- «terugkomen» · volver
+- «opbellen» · llamar por teléfono
+- «afspreken» · quedar
+- «wakker worden» · despertarse
+
+*Ojo:* «Wakker worden» se escribe separado, pero funciona igual: «Ik word om zeven uur wakker».
+
+## Lote P1 a P8, T31 a T32, G11 a G17 (unos 15 minutos)
+
+Se marca con: `npm run revisado -- P1-P8 T31-T32 G11-G17 --lote 0dd37bd8`
+<!-- lote 0dd37bd8: G11 0597008b, G12 decc2f17, G13 f3f76f0f, G14 bab657af, G15 1e6ca4bf, G16 12cf6340, G17 ab506314, T31 20edef6e, T32 1f0f72a7, P1 6a78dfc8, P2 41467e46, P3 412b2f4a, P4 96cdd512, P5 cd35db6f, P6 67da2851, P7 72cad6d7, P8 ed5d8faf -->
+
+### Gramática para consultar
+
+**G11. Negación: «niet» y «geen»**
+
+«Geen» niega un sustantivo sin artículo o con «een»: piensa en “ningún”. «Niet» niega todo lo demás: el verbo, un adjetivo o un adverbio, y algo definido («de», «het», «mijn», «dit»…). «Niet» va detrás del verbo, del cuándo y del objeto definido, y delante del adjetivo, del lugar, del participio y del infinitivo.
+
+*Ejemplos:*
+- Ik heb geen auto. (No tengo coche.)
+- Ik drink geen koffie. (No bebo café.)
+- Ik werk vandaag niet. (Hoy no trabajo.)
+- Het is niet mooi. (No es bonito.)
+- Ik ken de man niet. (No conozco a ese hombre.)
+- Ik wil dit boek niet. (No quiero este libro.)
+
+*Ojo:* «Niet» va detrás de «vandaag»: «Ik werk vandaag niet».
+
+**G12. Preguntas**
+
+De sí o no: el verbo va primero. Con palabra interrogativa («wat», «waar», «wanneer», «hoe», «waarom»…): la interrogativa, el verbo y el sujeto. Con «je» o «jij» detrás, el verbo pierde la -t.
+
+*Ejemplos:*
+- Spreek je Engels? (¿Hablas inglés?)
+- Waar werk je? (¿Dónde trabajas?)
+- Wanneer begin je? (¿Cuándo empiezas?)
+- Wat eet je vanavond? (¿Qué cenas esta noche?)
+
+**G13. «De» o «het», y los adjetivos**
+
+La mayoría de las palabras van con «de»; con «het» van todos los diminutivos («het meisje») y otras muchas que hay que aprender con su artículo. Los plurales van siempre con «de». El adjetivo delante del sustantivo lleva -e, salvo con una palabra de «het» en singular sin «het» delante: con «een», con «geen» o sin nada. Detrás del verbo, el adjetivo no cambia.
+
+*Ejemplos:*
+- Het is een mooie dag. (Hace un día bonito.)
+- We hebben een groot huis. (Tenemos una casa grande.)
+- Het grote huis is van mijn ouders. (La casa grande es de mis padres.)
+
+*Tabla (Con «de» · Con «het»):*
+- «de oude fiets» · «het oude huis»
+- «een oude fiets» · «een oud huis»
+- «De fiets is oud.» · «Het huis is oud.»
+- «deze fiets, die fiets» · «dit huis, dat huis»
+
+**G14. Pronombres: sujeto y objeto**
+
+El sujeto hace la acción; el objeto la recibe o va detrás de una preposición («met haar», «voor hem»). Muchos tienen una forma con acento y otra sin él: al hablar se usa sobre todo la segunda («je», «ze», «we», «me»), y la primera, para insistir.
+
+*Ejemplos:*
+- Ik zie hem morgen. (Lo veo mañana.)
+- Kun je haar helpen? (¿Puedes ayudarla?)
+- Ik bel ze vanavond. (Los llamo esta noche.)
+
+*Tabla (Sujeto · Objeto):*
+- yo · «ik» · «mij, me»
+- tú · «jij, je» · «jou, je»
+- usted · «u» · «u»
+- él · «hij» · «hem»
+- ella · «zij, ze» · «haar»
+- nosotros · «wij, we» · «ons»
+- vosotros · «jullie» · «jullie»
+- ellos, ellas · «zij, ze» · «hen, hun, ze»
+
+*Ojo:* “Ellos” como objeto: al hablar, casi siempre «ze». Por escrito, «hen» detrás de una preposición y como complemento directo, y «hun» como indirecto («Ik geef hun een cadeau»).
+
+**G15. «Er»**
+
+«Er is» es “hay” con una cosa y «er zijn», con varias. También es “allí” para un sitio ya dicho. Si la frase empieza por otra cosa, «er» va justo detrás del verbo.
+
+*Ejemplos:*
+- Er is een probleem. (Hay un problema.)
+- Er zijn veel mensen. (Hay mucha gente.)
+- Vandaag is er markt. (Hoy hay mercado.)
+- Amsterdam? Ik woon er al jaren. (¿Ámsterdam? Vivo allí desde hace años.)
+
+**G16. Relativas: «die» y «dat»**
+
+Para decir “que” detrás de un sustantivo (“la casa que…”): con una palabra de «de» y con los plurales, «die»; con una palabra de «het» en singular, «dat». La relativa es una subordinada: su verbo va al final.
+
+*Ejemplos:*
+- De vrouw die naast ons woont is lerares. (La mujer que vive al lado es profesora.)
+- Dit is het huis dat ik wil kopen. (Esta es la casa que quiero comprar.)
+- De mensen die hier werken zijn heel aardig. (La gente que trabaja aquí es muy maja.)
+
+**G17. Resumen**
+
+Todo lo anterior en una tabla, para repasarlo de un vistazo.
+
+*Tabla (Tema · Regla):*
+- Frase principal · El verbo conjugado, en segunda posición.
+- Empieza por otra cosa · Verbo y después sujeto: «Morgen ga ik…».
+- Dos verbos · El infinitivo, al final: «Ik wil … leren».
+- Subordinada · Todos los verbos al final: «…omdat ik moe ben».
+- Pregunta · El verbo antes del sujeto: «Werk je…?», «Waar woon je?».
+- Pasado simple · «werkte, ging, was, had».
+- Perfectum · «hebben» o «zijn», y el participio al final.
+- Futuro · Presente, «gaan» + infinitivo o «zullen» + infinitivo.
+- Separables · «Ik sta op», «Ik wil opstaan», «opgestaan».
+- Para qué · «om … te» + infinitivo.
+- Negación · «geen» con un sustantivo sin artículo; «niet», lo demás.
+- Relativas · «de» da «die»; «het», «dat».
+- Conectores · «want» deja el orden; «omdat» manda el verbo al final.
+
 ### Vocabulario
 
 - **T31** (Vocabulario, la consigna al elegir el artículo): ¿«De» o «het»?
@@ -1442,16 +2166,16 @@ Se marca con: `npm run revisado -- S2-S15 P1-P6 E35 T26-T27 T29 T31-T32 --lote 4
 - **P4.** de schoonvader: el suegro
 - **P5.** de zwager: el cuñado
 - **P6.** de schoonzus: la cuñada
+- **P7.** de broer: el hermano
+- **P8.** de zus: la hermana
 
-## Lote P7 a P88 (unos 15 minutos)
+## Lote P9 a P88 (unos 15 minutos)
 
-Se marca con: `npm run revisado -- P7-P88 --lote a9767691`
-<!-- lote a9767691: P7 72cad6d7, P8 ed5d8faf, P9 aaeac683, P10 9c8101dd, P11 ec4f9b7e, P12 52e6daab, P13 396b4664, P14 38cf71b8, P15 dc3cdf22, P16 21d31997, P17 189e8e00, P18 e74d3be2, P19 5ba59dce, P20 d6fa3fa0, P21 4e05eb58, P22 32942345, P23 e570e44e, P24 c57f77e6, P25 312331a0, P26 3d8d5c85, P27 04398544, P28 0063172e, P29 a2887f36, P30 772df69c, P31 6023f647, P32 f12a94f2, P33 5772060e, P34 d9d895c4, P35 e4c350f6, P36 3c3ba415, P37 00d94d94, P38 d2a1cefd, P39 1bfffc91, P40 231361a1, P41 856a03a0, P42 3cc3aa27, P43 ae90af22, P44 c802e28e, P45 03109d0b, P46 3c1832f7, P47 77e1ee50, P48 619b1449, P49 306c0dc7, P50 4f5f3223, P51 1551d4e2, P52 8e65c188, P53 04d05fb3, P54 325651cd, P55 69253e7f, P56 6017c8c7, P57 a6acbc39, P58 f45f9fc3, P59 9ae62714, P60 3198b5b5, P61 691eee2d, P62 a1f9817f, P63 0f5bad89, P64 1e1678a1, P65 72f1efbb, P66 5dcaee98, P67 06e1bb33, P68 f7138d0c, P69 5b6efc1e, P70 27a77127, P71 e5bda42e, P72 e6be73b8, P73 3a80476a, P74 00d4a738, P75 1b6f4029, P76 5af4160e, P77 a3f37611, P78 1cd1edbf, P79 c8c1f6e6, P80 cb74472e, P81 1b118edf, P82 a7110099, P83 aed4d27c, P84 9a895732, P85 9b7e4808, P86 a7a1b784, P87 f0ee3695, P88 e448dc15 -->
+Se marca con: `npm run revisado -- P9-P88 --lote 962868bf`
+<!-- lote 962868bf: P9 aaeac683, P10 9c8101dd, P11 ec4f9b7e, P12 52e6daab, P13 396b4664, P14 38cf71b8, P15 dc3cdf22, P16 21d31997, P17 189e8e00, P18 e74d3be2, P19 5ba59dce, P20 d6fa3fa0, P21 4e05eb58, P22 32942345, P23 e570e44e, P24 c57f77e6, P25 312331a0, P26 3d8d5c85, P27 04398544, P28 0063172e, P29 a2887f36, P30 772df69c, P31 6023f647, P32 f12a94f2, P33 5772060e, P34 d9d895c4, P35 e4c350f6, P36 3c3ba415, P37 00d94d94, P38 d2a1cefd, P39 1bfffc91, P40 231361a1, P41 856a03a0, P42 3cc3aa27, P43 ae90af22, P44 c802e28e, P45 03109d0b, P46 3c1832f7, P47 77e1ee50, P48 619b1449, P49 306c0dc7, P50 4f5f3223, P51 1551d4e2, P52 8e65c188, P53 04d05fb3, P54 325651cd, P55 69253e7f, P56 6017c8c7, P57 a6acbc39, P58 f45f9fc3, P59 9ae62714, P60 3198b5b5, P61 691eee2d, P62 a1f9817f, P63 0f5bad89, P64 1e1678a1, P65 72f1efbb, P66 5dcaee98, P67 06e1bb33, P68 f7138d0c, P69 5b6efc1e, P70 27a77127, P71 e5bda42e, P72 e6be73b8, P73 3a80476a, P74 00d4a738, P75 1b6f4029, P76 5af4160e, P77 a3f37611, P78 1cd1edbf, P79 c8c1f6e6, P80 cb74472e, P81 1b118edf, P82 a7110099, P83 aed4d27c, P84 9a895732, P85 9b7e4808, P86 a7a1b784, P87 f0ee3695, P88 e448dc15 -->
 
 ### Vocabulario: Familia y gente
 
-- **P7.** de broer: el hermano
-- **P8.** de zus: la hermana
 - **P9.** de ouders: los padres
 - **P10.** de opa: el abuelo
 - **P11.** de oma: la abuela
@@ -1545,10 +2269,10 @@ Se marca con: `npm run revisado -- P7-P88 --lote a9767691`
 - **P87.** gewoon: simplemente; normal
 - **P88.** trouwens: por cierto
 
-## Lote P89 a P128, E41 a E43, T1 a T22 (unos 15 minutos)
+## Lote P89 a P128, E41 a E43, T1 a T15, T17, T34 a T38 (unos 15 minutos)
 
-Se marca con: `npm run revisado -- P89-P128 E41-E43 T1-T22 --lote b549d473`
-<!-- lote b549d473: P89 72c17a19, P90 24591187, P91 e5f87404, P92 031673af, P93 18d5c9d0, P94 ad500790, P95 542930c7, P96 36a590e5, P97 658e6513, P98 05e82898, P99 b719f828, P100 ab450652, P101 f49f3330, P102 e8362601, P103 999a8174, P104 cd780eda, P105 c405fd1b, P106 215f31c4, P107 f29f3427, P108 d4f84774, P109 f77af643, P110 2e6ee972, P111 d5eaba07, P112 a3004f1e, P113 1b125e6e, P114 a571bf28, P115 b2b552f4, P116 751cc03e, P117 00887fe0, P118 ec11ed4a, P119 3cc77dc3, P120 c20bc24a, P121 7a9a194b, P122 9e934756, P123 ffc8007b, P124 94200242, P125 1226b07a, P126 a1b9cb9e, P127 52783f9d, P128 68c1bca4, E41 197d87c3, E42 d6d444fd, E43 7b9e01ad, T1 a62ee7eb, T2 24406458, T3 19dc53d3, T4 e377e55f, T5 b24e9804, T6 0abb2447, T7 d70312e5, T8 9502ea79, T9 f14dbaa0, T10 cad84e7b, T11 7368b293, T12 c5e119af, T13 8a933a16, T14 afdb3472, T15 1ff8bd67, T16 c0dac55b, T17 52e7b631, T18 615ae5e5, T19 97a9d9ef, T20 52948181, T21 ecf059d7, T22 4b9151c1 -->
+Se marca con: `npm run revisado -- P89-P128 E41-E43 T1-T15 T17 T34-T38 --lote e5b0a0a3`
+<!-- lote e5b0a0a3: P89 72c17a19, P90 24591187, P91 e5f87404, P92 031673af, P93 18d5c9d0, P94 ad500790, P95 542930c7, P96 36a590e5, P97 658e6513, P98 05e82898, P99 b719f828, P100 ab450652, P101 f49f3330, P102 e8362601, P103 999a8174, P104 cd780eda, P105 c405fd1b, P106 215f31c4, P107 f29f3427, P108 d4f84774, P109 f77af643, P110 2e6ee972, P111 d5eaba07, P112 a3004f1e, P113 1b125e6e, P114 a571bf28, P115 b2b552f4, P116 751cc03e, P117 00887fe0, P118 ec11ed4a, P119 3cc77dc3, P120 c20bc24a, P121 7a9a194b, P122 9e934756, P123 ffc8007b, P124 94200242, P125 1226b07a, P126 a1b9cb9e, P127 52783f9d, P128 68c1bca4, E41 197d87c3, E42 d6d444fd, E43 7b9e01ad, T1 a62ee7eb, T2 24406458, T3 19dc53d3, T4 e377e55f, T5 b24e9804, T6 0abb2447, T7 d70312e5, T8 9502ea79, T9 f14dbaa0, T10 cad84e7b, T11 7368b293, T12 c5e119af, T13 8a933a16, T14 afdb3472, T15 1ff8bd67, T34 39384342, T35 7c3cb6c3, T36 a9716bf4, T37 01e7b36b, T38 4a292fd4, T17 82d903c1 -->
 
 ### Vocabulario: Para conversar
 
@@ -1627,21 +2351,25 @@ Se marca con: `npm run revisado -- P89-P128 E41-E43 T1-T22 --lote b549d473`
 - **T13** (Progreso, una regla): Verbo al final en subordinadas. «…omdat ik moe ben», «…dat ik het heb gezien».
 - **T14** (Progreso, una regla): Subordinada delante. «Als het regent, neem ik de tram».
 - **T15** (Progreso, una regla): Pasado simple. «werkte, woonden, ging, was».
-- **T16** (Progreso, lo que falta para B2): Relativas («de man die…», «het huis dat…»)
-- **T17** (Progreso, lo que falta para B2): «Om te» + infinitivo y «te» con los verbos que lo piden
-- **T18** (Progreso, lo que falta para B2): «Er» en todos sus usos
-- **T19** (Progreso, lo que falta para B2): Pasiva («worden, zijn» + participio)
-- **T20** (Progreso, lo que falta para B2): Cuándo pasado simple y cuándo perfectum al contar
-- **T21** (Progreso, lo que falta para B2): Escuchar y responder a velocidad normal
-- **T22** (Hoy, la parte de orden): Dónde va el verbo: inversión, modales, perfectum, separables, «niet», preguntas y subordinadas.
+- **T34** (Progreso, una regla): Futuro. «Ik ga morgen werken», «Ik zal je helpen».
+- **T35** (Progreso, una regla): Conectores. «want het regent», pero «omdat het regent».
+- **T36** (Progreso, una regla): «Om … te» + infinitivo. «Ik spaar om een auto te kopen».
+- **T37** (Progreso, una regla): Relativas. «de vrouw die naast ons woont», «het huis dat ik wil».
+- **T38** (Progreso, una regla): «Er». «Er is nog tijd», «Vandaag is er markt».
+- **T17** (Progreso, lo que falta para B2): «Te» con los verbos que lo piden («proberen te», «vergeten te»)
 
-## Lote T23 a T25 (un minuto)
+## Lote T18 a T25 (unos 2 minutos)
 
-Se marca con: `npm run revisado -- T23-T25 --lote b68a0f0e`
-<!-- lote b68a0f0e: T23 12db17de, T24 947b5c3f, T25 30c7ed26 -->
+Se marca con: `npm run revisado -- T18-T25 --lote 108430af`
+<!-- lote 108430af: T18 000990a2, T19 97a9d9ef, T20 52948181, T21 ecf059d7, T22 ead4dad8, T23 12db17de, T24 947b5c3f, T25 30c7ed26 -->
 
 ### Otros textos de la app
 
+- **T18** (Progreso, lo que falta para B2): «Er» con preposición y con cantidades («ik denk erover», «ik heb er twee»)
+- **T19** (Progreso, lo que falta para B2): Pasiva («worden, zijn» + participio)
+- **T20** (Progreso, lo que falta para B2): Cuándo pasado simple y cuándo perfectum al contar
+- **T21** (Progreso, lo que falta para B2): Escuchar y responder a velocidad normal
+- **T22** (Hoy, la parte de orden): Dónde va el verbo: inversión, modales, perfectum, separables, «niet», preguntas, subordinadas, conectores, futuro, «om … te», relativas y «er».
 - **T23** (Hoy, la parte de verbos): Conjugar sin pensarlo: presente, perfectum con «hebben» o «zijn», separables y pasado simple.
 - **T24** (Hoy, la parte de vocabulario): Palabras y expresiones de la vida diaria, siempre con su «de» o «het».
 - **T25** (Ajustes, el botón Probar de la voz): Goedemorgen! Hoe gaat het met je?

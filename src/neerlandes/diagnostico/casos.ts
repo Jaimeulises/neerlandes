@@ -21,6 +21,11 @@ export const CASOS = [
   'subordinada-un-verbo',
   'subordinada-varios-verbos',
   'subordinada-delante',
+  'om-te-al-final',
+  'om-te-separable',
+  'om-te-sin-te',
+  'relativo-die-dat',
+  'coordinante-orden',
   'geen',
   'niet-sitio',
   // La conjugación

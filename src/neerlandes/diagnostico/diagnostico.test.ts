@@ -56,7 +56,8 @@ describe('papeles de las frases de orden', () => {
     for (const f of ELEMENTOS_ORDEN) {
       const p = papelesDe(f);
       const w = f.frase.toLowerCase();
-      if (f.grupo !== 'subordinada') {
+      // En estos grupos lo que se practica es lo de detrás del conector: de la principal no se mira nada.
+      if (!['subordinada', 'conectores', 'om-te', 'relativas'].includes(f.grupo)) {
         expect(p.verbo, f.frase).not.toBe('');
         expect(p.sujeto.length, f.frase).toBeGreaterThan(0);
         expect(w, f.frase).toContain(p.verbo);

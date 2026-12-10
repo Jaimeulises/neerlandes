@@ -30,6 +30,7 @@ const ESTIMACION: Readonly<Record<Exclude<Tipo, 'O'>, { readonly fijo: number; r
   P: { fijo: 6, porPalabra: 0.8 },
   E: { fijo: 15, porPalabra: 0.6 },
   T: { fijo: 10, porPalabra: 0.8 },
+  G: { fijo: 30, porPalabra: 0.8 },
 };
 
 export function segundosDe(e: ElementoRevision): number {
@@ -155,6 +156,20 @@ export function pintarElemento(e: ElementoRevision): string[] {
     }
     case 'T':
       return [`- **${e.codigo}**${e.contexto ? ` (${e.contexto})` : ''}: ${e.contenido.texto}`];
+    case 'G': {
+      // Sin tablas de Markdown, que en el móvil salen anchas: cada fila en su línea.
+      const c = e.contenido;
+      const [cabecera, ...filas] = c.tabla;
+      return [
+        `**${e.codigo}. ${c.titulo}**`,
+        '',
+        c.regla,
+        '',
+        ...(c.ejemplos.length > 0 ? ['*Ejemplos:*', ...c.ejemplos.map((x) => `- ${x.nl} (${x.es})`), ''] : []),
+        ...(cabecera ? [`*Tabla (${cabecera.filter((x) => x !== '').join(' · ')}):*`, ...filas.map((f) => `- ${f.filter((x) => x !== '').join(' · ')}`), ''] : []),
+        ...(c.ojo ? [`*Ojo:* ${c.ojo}`, ''] : []),
+      ];
+    }
   }
 }
 
@@ -176,7 +191,7 @@ function pintar(elementos: readonly ElementoRevision[]): string[] {
   return l;
 }
 
-const TIPOS: readonly Tipo[] = ['O', 'R', 'V', 'S', 'P', 'E', 'T'];
+const TIPOS: readonly Tipo[] = ['O', 'R', 'V', 'S', 'P', 'E', 'G', 'T'];
 
 function fila(nombre: string, elementos: readonly ElementoRevision[], registro: Registro, negrita = false): string {
   const pendientes = elementos.filter((e) => !estaRevisado(e, registro));
@@ -190,7 +205,7 @@ function resumen(elementos: readonly ElementoRevision[], registro: Registro): st
     '| | Pendientes | Revisados | Minutos |',
     '|---|---|---|---|',
     ...TIPOS.map((tipo) => fila(`${NOMBRES_TIPO[tipo]} (${tipo})`, elementos.filter((e) => e.tipo === tipo), registro)),
-    fila('Fase 1: orden, verbos y pistas', elementos.filter((e) => e.fase === 1), registro, true),
+    fila('Fase 1: orden, verbos, pistas y gramática', elementos.filter((e) => e.fase === 1), registro, true),
     fila('Total', elementos, registro, true),
   ];
 }

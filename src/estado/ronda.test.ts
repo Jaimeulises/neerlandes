@@ -106,10 +106,12 @@ describe('la ronda de hoy', () => {
     const unoDeCada = Object.fromEntries(PISTAS.map((p) => [p.id, 1]));
     expect(jugar(true, 4, 1).abiertos).toEqual([unoDeCada]);
     expect(jugar(false, 4, 1).abiertos).toEqual([unoDeCada]);
-    // En pocas rondas han empezado todos los grupos de todas las partes; en orden, solo los primeros.
-    const conInterruptor = jugar(true, 4, 8).progreso;
+    // En tantas rondas como grupos tiene la parte que más tiene (uno nuevo por ronda) han empezado todos los grupos de
+    // todas las partes; en orden, solo los primeros.
+    const rondas = Math.max(...PISTAS.map((p) => p.grupos.length));
+    const conInterruptor = jugar(true, 4, rondas).progreso;
     for (const pista of PISTAS) expect(empezados(pista, conInterruptor).size, pista.id).toBe(pista.grupos.length);
-    const sinInterruptor = jugar(false, 4, 8).progreso;
+    const sinInterruptor = jugar(false, 4, rondas).progreso;
     for (const pista of PISTAS) expect(empezados(pista, sinInterruptor).size, pista.id).toBeLessThan(pista.grupos.length);
   });
 

@@ -60,6 +60,10 @@ const SUBORDINADA_EN_INGLES: Readonly<Record<string, string>> = {
   toen: '“when I lived in Spain”',
   nadat: '“after we have eaten”',
   zodra: '“as soon as I am home”',
+  terwijl: '“while I have breakfast”',
+  hoewel: '“although it is cold”',
+  voordat: '“before the film starts”',
+  zodat: '“so that everyone understands it”',
 };
 
 /** Las palabras que vienen detrás de una secuencia en alguna respuesta que vale. */
@@ -326,6 +330,64 @@ export function diagnosticarFrase(p: Papeles, respuesta: string, validasTexto: r
     }
   }
 
+  // «Die» o «dat» en una relativa: depende de la palabra a la que se refiere.
+  const otroRelativo = sub?.destreza === 'relativas' ? (sub.conjuncion === 'die' ? 'dat' : 'die') : null;
+  const relativoCambiado = sub !== null && otroRelativo !== null && !u.includes(sub.conjuncion) && u.includes(otroRelativo);
+  if (sub && relativoCambiado) {
+    const de = sub.antecedente ? cita(sub.antecedente) : 'la palabra a la que se refiere';
+    anadir({
+      caso: 'relativo-die-dat',
+      destreza: 'relativas',
+      titulo: `Aquí va ${cita(sub.conjuncion)}, no ${cita(otroRelativo ?? '')}`,
+      texto:
+        sub.conjuncion === 'dat'
+          ? `${de} es una palabra de «het» en singular, así que el relativo es «dat», también con «een» delante: ${frase}${fin}`
+          : `${de} es una palabra de «de» o un plural, así que el relativo es «die»: ${frase}${fin} «Dat» solo va con una palabra de «het» en singular.`,
+      // El mismo texto en las dos direcciones: no dice cuál de los dos toca.
+      pista: `¿${cita('die')} o ${cita('dat')}? Mira la palabra a la que se refiere, ${de}: ¿es de ${cita('de')}, de ${cita('het')} o un plural?`,
+    });
+  }
+
+  // Con «want», «maar», «dus»… detrás va el orden normal: con el verbo al final, se ha tratado como «omdat».
+  const co = p.coordinada;
+  if (co) {
+    const iCo = u.indexOf(co.conector);
+    const iV = u.findIndex((w, j) => j > iCo && (w === co.verbo || mismoVerbo(w, co.verbo)));
+    const alFinalEnAlguna = validas.some((v) => v.includes(co.conector) && iguales(v.at(-1), co.verbo));
+    if (iCo >= 0 && iV === u.length - 1 && iV > iCo + 2 && !alFinalEnAlguna) {
+      anadir({
+        caso: 'coordinante-orden',
+        destreza: 'conectores',
+        titulo: `Detrás de ${cita(co.conector)}, el orden normal`,
+        texto: `${cita(co.conector)} une dos frases principales y no cambia nada: detrás va el sujeto y el verbo conjugado en segunda posición: ${frase}${fin} El verbo se va al final solo con los que abren una subordinada («omdat, dat, als, terwijl…»).`,
+        pista: `Has mandado el verbo al final, como con ${cita('omdat')}. ¿${cita(co.conector)} abre una subordinada o une dos frases principales?`,
+      });
+    }
+  }
+
+  // «Om … te»: «te» delante del infinitivo y, con un separable, entre la partícula y el verbo.
+  if (sub?.destreza === 'om-te' && u.includes(sub.conjuncion)) {
+    const iOm = u.indexOf(sub.conjuncion);
+    const separable = sub.verbos.length === 3 ? `${sub.verbos[0] ?? ''}${sub.verbos[2] ?? ''}` : null;
+    if (separable && u.slice(iOm).includes(separable)) {
+      anadir({
+        caso: 'om-te-separable',
+        destreza: 'om-te',
+        titulo: `Con un separable, ${cita('te')} va en medio: ${cita(sub.verbos)}`,
+        texto: `${cita(separable)} es separable, y ${cita('te')} se mete entre la partícula y el verbo: ${cita([sub.conjuncion, ...sub.resto, ...sub.verbos])}. Igual que el ${cita('ge')} del participio («${sub.verbos[0] ?? ''}ge${sub.verbos[2] ?? ''}…»).`,
+        pista: `${cita(separable)} es separable. ¿Dónde se mete ${cita('te')} en un verbo así?`,
+      });
+    } else if (!u.slice(iOm).includes('te') && u.slice(iOm).some((w) => mismoVerbo(w, sub.verbo))) {
+      anadir({
+        caso: 'om-te-sin-te',
+        destreza: 'om-te',
+        titulo: `Con ${cita('om')}, el infinitivo lleva ${cita('te')}`,
+        texto: `Con ${cita('om')} para decir “para”, el infinitivo del final va con ${cita('te')} delante: ${cita([sub.conjuncion, ...sub.resto, ...sub.verbos])}.`,
+        pista: `Con ${cita('om')} para decir “para”, al infinitivo le falta algo. ¿Qué lleva delante?`,
+      });
+    }
+  }
+
   // La subordinada: su verbo conjugado va al final; si va delante, la principal empieza por el verbo.
   if (sub) {
     const iConj = u.indexOf(sub.conjuncion);
@@ -367,12 +429,21 @@ export function diagnosticarFrase(p: Papeles, respuesta: string, validasTexto: r
         if (i >= 0) pendientes.splice(i, 1);
       }
       const restoDetras = u.slice(iVerboSub + 1, finSub).filter((w) => pendientes.some((r) => iguales(r, w)) && !sub.verbos.some((v) => iguales(v, w)));
-      if (restoDetras.length > 0) {
+      if (restoDetras.length > 0 && sub.destreza === 'om-te') {
+        anadir({
+          caso: 'om-te-al-final',
+          destreza: 'om-te',
+          titulo: `Con ${cita('om … te')}, ${cita('te')} y el infinitivo van al final`,
+          texto: `Detrás de ${cita(sub.conjuncion)} va todo lo demás, y al final ${cita(sub.verbos)}: ${cita([sub.conjuncion, ...sub.resto, ...sub.verbos])}. Lo pusiste detrás, como en inglés (“to” + lo que se hace).`,
+          pista: `Detrás de ${cita(sub.conjuncion)} has seguido el orden del inglés. Con ${cita('om … te')}, ¿qué va al final?`,
+        });
+      } else if (restoDetras.length > 0) {
         const verbos = sub.verbos.length > 1 ? `los verbos (${cita(sub.verbos)}) van juntos al final` : `el verbo conjugado (${cita(sub.verbo)}) se va al final`;
-        const ingles = SUBORDINADA_EN_INGLES[sub.conjuncion];
+        // En las relativas, «dat» no es el “that” de «ik denk dat…»: el inglés de cada conjunción no vale.
+        const ingles = sub.destreza === 'relativas' ? undefined : SUBORDINADA_EN_INGLES[sub.conjuncion];
         anadir({
           caso: sub.verbos.length > 1 ? 'subordinada-varios-verbos' : 'subordinada-un-verbo',
-          destreza: 'subordinada',
+          destreza: sub.destreza ?? 'subordinada',
           titulo: `Después de ${cita(sub.conjuncion)}, el verbo va al final`,
           texto: `${cita(sub.conjuncion)} abre una subordinada, y en la subordinada ${verbos}: ${cita([sub.conjuncion, ...sub.resto, ...sub.verbos])}. Lo dejaste en medio, como en inglés${ingles ? ` (${ingles})` : ''}.`,
           pista: `Detrás de ${cita(sub.conjuncion)} has seguido el orden del inglés${ingles ? ` (${ingles})` : ''}. En esa parte de la frase, ¿dónde ${sub.verbos.length > 1 ? 'van los verbos' : 'va el verbo conjugado'}?`,
@@ -421,7 +492,8 @@ export function diagnosticarFrase(p: Papeles, respuesta: string, validasTexto: r
     const deLaRespuesta = vecinos(sinVerbos(u));
     const mismoSitio = validas.some((v) => v.includes('niet') && vecinos(sinVerbos(v)) === deLaRespuesta);
     // Dicha con otro verbo conjugado («Morgen ga ik niet komen») o en otro tiempo, sus vecinos no se pueden comparar con los de la buena.
-    if (!mismoSitio && !otroVerboAntes(iVerbo) && !enOtroTiempo) {
+    // Con el otro relativo («die» por «dat»), los vecinos de «niet» no se pueden comparar: ya se explica el relativo.
+    if (!mismoSitio && !otroVerboAntes(iVerbo) && !enOtroTiempo && !relativoCambiado) {
       const i = modelo.indexOf('niet');
       const antes = modelo[i - 1];
       const despues = modelo[i + 1];

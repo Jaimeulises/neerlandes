@@ -26,7 +26,9 @@ function combinar(...partes: readonly (readonly string[])[]): string[] {
   return partes.reduce<string[]>((frases, opciones) => frases.flatMap((f) => opciones.map((o) => [f, o].filter((x) => x !== '').join(' '))), ['']);
 }
 
-export const GRUPOS_ORDEN = ['inversion', 'modal', 'perfectum', 'separables', 'niet', 'preguntas', 'subordinada', 'subordinada-delante'] as const;
+// Los grupos se abren en este orden. Lo nuevo va al final: un grupo metido en medio cerraría lo nuevo de los de
+// detrás a quien ya los había empezado, hasta ver el grupo metido entero (gruposDesbloqueados).
+export const GRUPOS_ORDEN = ['inversion', 'modal', 'perfectum', 'separables', 'niet', 'preguntas', 'subordinada', 'subordinada-delante', 'conectores', 'futuro', 'om-te', 'relativas', 'er'] as const;
 
 export type GrupoOrden = (typeof GRUPOS_ORDEN)[number];
 
@@ -39,6 +41,11 @@ export const NOMBRES_GRUPO_ORDEN: Readonly<Record<GrupoOrden, string>> = {
   preguntas: 'Preguntas',
   subordinada: 'Subordinadas',
   'subordinada-delante': 'Subordinada delante',
+  conectores: 'Conectores',
+  futuro: 'Futuro',
+  'om-te': '«Om … te»',
+  relativas: 'Relativas',
+  er: '«Er»',
 };
 
 /** La regla de cada grupo, en una o dos frases, para presentarla y recordarla al corregir. */
@@ -58,6 +65,15 @@ export const REGLAS_ORDEN: Readonly<Record<GrupoOrden, string>> = {
     'Después de «dat», «omdat», «als», «of» (si), «waar»… el verbo conjugado se va al final de esa parte de la frase: «omdat ik moe ben». Si hay también un infinitivo o un participio, los verbos van juntos al final: «dat ik morgen moet werken», «dat ik het heb gezien» o «dat ik het gezien heb».',
   'subordinada-delante':
     'Si la frase empieza por la subordinada, esa subordinada ocupa la primera posición y se cierra con una coma: la principal sigue con el verbo y después el sujeto («Als het regent, neem ik de tram»).',
+  conectores:
+    'Hay dos clases de conectores. «En», «maar», «of», «want» y «dus» unen dos frases principales y no cambian el orden: «want het regent». «Omdat», «dat», «als», «terwijl», «hoewel», «voordat», «nadat» y «zodat» abren una subordinada y mandan el verbo conjugado al final: «omdat het regent». Detrás de «dus» también puede ir el verbo: «dus gaan we».',
+  futuro:
+    'Para el futuro casi siempre basta el presente con una palabra de tiempo: «Morgen werk ik thuis». Para lo que vas a hacer, «gaan» + infinitivo; para prometer, predecir o proponer, «zullen» + infinitivo. Con los dos, el infinitivo se va al final, como con los modales.',
+  'om-te':
+    'Para decir “para” + infinitivo se usa «om … te» + infinitivo: primero «om», después lo demás y al final «te» con el infinitivo: «Ik leer Nederlands om met mijn buren te praten». En inglés lo demás va detrás (“to talk with my neighbours”); en neerlandés, delante de «te». Con un separable, «te» va entre la partícula y el verbo: «om op te staan».',
+  relativas:
+    '«Die» y «dat» son el “que” de “la mujer que…”. Con una palabra de «de» y con todos los plurales, «die»; con una palabra de «het» en singular, «dat», también con «een»: «een huis dat…». La relativa es una subordinada: su verbo conjugado se va al final («de vrouw die naast ons woont»).',
+  er: 'Para decir “hay” se usa «er is» con una cosa y «er zijn» con varias: «Er is nog tijd», «Er zijn twee problemen». Como en inglés “there is”, pero con el verbo en segunda posición: si empiezas por otra cosa, «er» va justo detrás del verbo («Vandaag is er markt»). Con una cosa que está de pie o tumbada se dice a menudo «er staat» o «er ligt». «Er» también es “allí” para un sitio ya dicho: «Amsterdam? Ik woon er al jaren».',
 };
 
 export interface DatosFrase {
@@ -252,5 +268,170 @@ export const FRASES: readonly DatosFrase[] = [
       'ik stuur jou een bericht zodra ik thuis ben',
     ],
     pista: 'Empieza por «Zodra».',
+  },
+  // Conectores: los que no cambian el orden y los que mandan el verbo al final, mezclados.
+  { codigo: 'O65', grupo: 'conectores', fichas: 'ik neem een jas mee,|want|het|is|koud', es: 'Me llevo un abrigo porque hace frío.', otras: ['ik neem een jas mee omdat het koud is'], pista: 'Con «want».' },
+  {
+    codigo: 'O66',
+    grupo: 'conectores',
+    fichas: 'ik wil graag komen,|maar|ik|heb|geen tijd',
+    es: 'Me gustaría ir, pero no tengo tiempo.',
+    otras: ['ik zou graag komen, maar ik heb geen tijd', 'ik wil graag gaan, maar ik heb geen tijd', 'ik zou graag gaan, maar ik heb geen tijd'],
+    pista: 'Con «maar»; ir a un sitio con alguien es «komen».',
+  },
+  { codigo: 'O67', grupo: 'conectores', fichas: 'het regent,|dus|we|blijven|binnen', es: 'Llueve, así que nos quedamos dentro.', otras: ['het regent, dus blijven we binnen'], pista: 'Con «dus».' },
+  { codigo: 'O68', grupo: 'conectores', fichas: 'ik zet de verwarming aan|omdat|ik|het koud|heb', es: 'Enciendo la calefacción porque tengo frío.', otras: ['ik zet de verwarming aan, want ik heb het koud'], pista: 'Con «omdat»; tener frío es «het koud hebben».' },
+  { codigo: 'O69', grupo: 'conectores', fichas: 'ik lees de krant|terwijl|ik|ontbijt', es: 'Leo el periódico mientras desayuno.', otras: ['terwijl ik ontbijt, lees ik de krant'], pista: 'Con «terwijl».' },
+  { codigo: 'O70', grupo: 'conectores', fichas: 'we gaan wandelen|hoewel|het|koud|is', es: 'Vamos a pasear aunque hace frío.', otras: ['hoewel het koud is, gaan we wandelen'], pista: 'Con «hoewel».' },
+  {
+    codigo: 'O71',
+    grupo: 'conectores',
+    fichas: 'ik bel je|voordat|de film|begint',
+    es: 'Te llamo antes de que empiece la película.',
+    otras: combinar(['ik bel'], ['je', 'jou'], ['', 'op'], ['voordat de film begint']).filter((f) => f !== 'ik bel je voordat de film begint').concat(combinar(['voordat de film begint, bel ik'], ['je', 'jou'], ['', 'op'])),
+    pista: 'Con «voordat».',
+  },
+  {
+    codigo: 'O72',
+    grupo: 'conectores',
+    fichas: 'ik spreek langzaam|zodat|iedereen|het|begrijpt',
+    es: 'Hablo despacio para que todos lo entiendan.',
+    otras: combinar(['ik spreek', 'ik praat'], ['langzaam zodat iedereen het'], ['begrijpt', 'snapt']).filter((f) => f !== 'ik spreek langzaam zodat iedereen het begrijpt'),
+    pista: 'Con «zodat».',
+  },
+
+  // Futuro: con «gaan» o «zullen»; el presente con una palabra de tiempo también vale.
+  {
+    codigo: 'O73',
+    grupo: 'futuro',
+    fichas: 'ik|zal|je|morgen|bellen',
+    es: 'Te llamaré mañana.',
+    otras: [
+      ...combinar(['ik zal', 'ik ga'], ['je', 'jou'], ['morgen'], ['bellen', 'opbellen']),
+      ...combinar(['morgen zal ik', 'morgen ga ik'], ['je', 'jou'], ['bellen', 'opbellen']),
+      ...combinar(['ik bel'], ['je', 'jou'], ['morgen'], ['', 'op']),
+      ...combinar(['morgen bel ik'], ['je', 'jou'], ['', 'op']),
+    ].filter((f) => f !== 'ik zal je morgen bellen'),
+    pista: 'Es una promesa: con «zullen».',
+  },
+  {
+    codigo: 'O74',
+    grupo: 'futuro',
+    fichas: 'ik|zal|het|niet|vergeten',
+    es: 'No lo olvidaré.',
+    otras: ['ik ga het niet vergeten', 'ik vergeet het niet', 'dat zal ik niet vergeten', 'dat vergeet ik niet', 'ik zal dat niet vergeten', 'ik vergeet dat niet'],
+    pista: 'Es una promesa: con «zullen».',
+  },
+  {
+    codigo: 'O75',
+    grupo: 'futuro',
+    fichas: 'we|gaan|volgend jaar|een huis|kopen',
+    es: 'El año que viene vamos a comprar una casa.',
+    otras: ['volgend jaar gaan we een huis kopen', 'we kopen volgend jaar een huis', 'volgend jaar kopen we een huis'],
+    pista: 'Con «gaan».',
+  },
+  { codigo: 'O76', grupo: 'futuro', fichas: 'het|gaat|morgen|regenen', es: 'Mañana va a llover.', otras: ['morgen gaat het regenen', 'het regent morgen', 'morgen regent het'], pista: 'Con «gaan».' },
+  {
+    codigo: 'O77',
+    grupo: 'futuro',
+    fichas: 'zullen|we|vanavond|pizza|bestellen',
+    es: '¿Pedimos pizza esta noche?',
+    final: '?',
+    otras: combinar(['zullen we', 'gaan we'], ['vanavond'], ['pizza', 'een pizza', "pizza's"], ['bestellen']).filter((f) => f !== 'zullen we vanavond pizza bestellen').concat(['bestellen we vanavond pizza', 'bestellen we vanavond een pizza']),
+    pista: 'Es una propuesta: empieza por «Zullen we».',
+  },
+  {
+    codigo: 'O78',
+    grupo: 'futuro',
+    fichas: 'ik|ga|na de zomer|een nieuwe baan|zoeken',
+    es: 'Después del verano voy a buscar un trabajo nuevo.',
+    otras: [
+      ...combinar(['ik ga na de zomer'], ['een nieuwe baan', 'een andere baan', 'nieuw werk', 'ander werk'], ['zoeken']),
+      ...combinar(['na de zomer ga ik'], ['een nieuwe baan', 'een andere baan', 'nieuw werk', 'ander werk'], ['zoeken']),
+      ...combinar(['ik zoek na de zomer', 'na de zomer zoek ik'], ['een nieuwe baan', 'een andere baan', 'nieuw werk', 'ander werk']),
+    ].filter((f) => f !== 'ik ga na de zomer een nieuwe baan zoeken'),
+    pista: 'Con «gaan».',
+  },
+
+  // Om … te
+  { codigo: 'O79', grupo: 'om-te', fichas: 'ik spaar geld|om|een huis|te kopen', es: 'Ahorro dinero para comprar una casa.', pista: 'Con «om … te».' },
+  {
+    codigo: 'O80',
+    grupo: 'om-te',
+    fichas: 'ik ga naar de sportschool|om|fit|te worden',
+    es: 'Voy al gimnasio para ponerme en forma.',
+    otras: ['ik ga naar de gym om fit te worden'],
+    pista: 'Con «om … te»; ponerse en forma es «fit worden».',
+  },
+  { codigo: 'O81', grupo: 'om-te', fichas: 'ik bel mijn moeder|om|haar|te feliciteren', es: 'Llamo a mi madre para felicitarla.', otras: ['ik bel mijn moeder op om haar te feliciteren'], pista: 'Con «om … te».' },
+  {
+    codigo: 'O82',
+    grupo: 'om-te',
+    fichas: 'we gaan naar Spanje|om|mijn familie|te bezoeken',
+    es: 'Vamos a España para visitar a mi familia.',
+    otras: ['we gaan naar Spanje om mijn familie op te zoeken'],
+    pista: 'Con «om … te».',
+  },
+  {
+    codigo: 'O83',
+    grupo: 'om-te',
+    fichas: 'ik zet een wekker|om|vroeg|op te staan',
+    es: 'Pongo un despertador para levantarme temprano.',
+    otras: ['ik zet de wekker om vroeg op te staan', 'ik zet mijn wekker om vroeg op te staan'],
+    pista: 'Con «om … te» y «opstaan».',
+  },
+  { codigo: 'O84', grupo: 'om-te', fichas: 'het is belangrijk|om|elke dag|te oefenen', es: 'Es importante practicar todos los días.', otras: ['het is belangrijk om iedere dag te oefenen'], pista: 'Con «om … te».' },
+
+  // Relativas
+  { codigo: 'O85', grupo: 'relativas', fichas: 'ik heb een vriend|die|in Utrecht|woont', es: 'Tengo un amigo que vive en Utrecht.', pista: 'Con «die».' },
+  { codigo: 'O86', grupo: 'relativas', fichas: 'we zoeken een appartement|dat|niet te duur|is', es: 'Buscamos un piso que no sea demasiado caro.', pista: 'Con «dat»: es «het appartement».' },
+  {
+    codigo: 'O87',
+    grupo: 'relativas',
+    fichas: 'ik heb nog de sleutels|die|je|me|hebt gegeven',
+    es: 'Todavía tengo las llaves que me diste.',
+    otras: combinar(['ik heb de sleutels nog', 'ik heb nog de sleutels'], ['die'], ['je', 'jij'], ['me'], ['hebt gegeven', 'gegeven hebt', 'gaf']).filter((f) => f !== 'ik heb nog de sleutels die je me hebt gegeven'),
+    pista: 'Con «die»: son las llaves.',
+  },
+  { codigo: 'O88', grupo: 'relativas', fichas: 'ik lees een boek|dat|over Amsterdam|gaat', es: 'Leo un libro que trata de Ámsterdam.', pista: 'Con «dat»: es «het boek»; tratar de es «gaan over».' },
+  { codigo: 'O89', grupo: 'relativas', fichas: 'we hebben buren|die|ons|altijd|helpen', es: 'Tenemos vecinos que siempre nos ayudan.', pista: 'Con «die».' },
+  {
+    codigo: 'O90',
+    grupo: 'relativas',
+    fichas: 'waar is het cadeau|dat|ik|voor je|heb gekocht',
+    es: '¿Dónde está el regalo que te compré?',
+    final: '?',
+    otras: combinar(['waar is het cadeau dat ik voor'], ['je', 'jou'], ['heb gekocht', 'gekocht heb', 'kocht']).filter((f) => f !== 'waar is het cadeau dat ik voor je heb gekocht'),
+    pista: 'Con «dat»: es «het cadeau».',
+  },
+  { codigo: 'O91', grupo: 'relativas', fichas: 'ken je de man|die|daar|staat', es: '¿Conoces al hombre que está allí?', final: '?', otras: ['ken jij de man die daar staat'], pista: 'Con «die»; está de pie: «staan».' },
+
+  // Er
+  { codigo: 'O92', grupo: 'er', fichas: 'er|is|een probleem|met de trein', es: 'Hay un problema con el tren.', pista: 'Con «er».' },
+  {
+    codigo: 'O93',
+    grupo: 'er',
+    fichas: 'er|zijn|veel toeristen|in de stad',
+    es: 'Hay muchos turistas en la ciudad.',
+    otras: ['in de stad zijn er veel toeristen', 'in de stad zijn veel toeristen', 'er zijn in de stad veel toeristen'],
+    pista: 'Con «er».',
+  },
+  {
+    codigo: 'O94',
+    grupo: 'er',
+    fichas: 'morgen|is|er|een feest|bij ons thuis',
+    es: 'Mañana hay una fiesta en nuestra casa.',
+    otras: combinar(['morgen is er', 'er is morgen'], ['een feest', 'een feestje'], ['bij ons thuis', 'bij ons']).filter((f) => f !== 'morgen is er een feest bij ons thuis'),
+    pista: 'Empieza por «Morgen».',
+  },
+  { codigo: 'O95', grupo: 'er', fichas: 'er|staat|een fiets|voor de deur', es: 'Hay una bici delante de la puerta.', otras: ['voor de deur staat een fiets'], pista: 'Con «er» y «staan».' },
+  { codigo: 'O96', grupo: 'er', fichas: 'is|er|nog|koffie', es: '¿Queda café?', final: '?', otras: ['is er nog wat koffie', 'hebben we nog koffie'], pista: 'Con «er» y «nog».' },
+  {
+    codigo: 'O97',
+    grupo: 'er',
+    fichas: 'ik|werk|er|sinds maart',
+    es: 'Trabajo allí desde marzo.',
+    otras: ['ik werk daar sinds maart', 'sinds maart werk ik er', 'sinds maart werk ik daar', 'daar werk ik sinds maart'],
+    pista: 'Allí es «er».',
   },
 ];
