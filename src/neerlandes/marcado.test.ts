@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { crearAzar, normalizar, TODAS_LAS_FORMAS, type CeldaDeTabla, type Ejercicio, type Presentacion } from '../motor';
 import { DESTREZAS, FALTA_PARA_B2 } from './destrezas';
 import { diagnosticarEjemplos } from './diagnostico/ejemplos';
+import { TEMAS_GRAMATICA } from './gramatica/datos';
 import { PISTAS_GENERALES } from './diagnostico/pistas';
 import { PISTAS } from './paquete';
 import { documentoDeRevision } from './revision/documento';
@@ -105,6 +106,13 @@ function recorrer(): Textos {
     es(`la destreza ${d.id}`, d.descripcion);
   }
   for (const f of FALTA_PARA_B2) es(f.codigo, f.texto);
+  for (const t of TEMAS_GRAMATICA) {
+    for (const x of [t.titulo, t.regla, t.ojo, ...(t.tabla ?? []).flat()]) es(t.codigo, x);
+    for (const e of t.ejemplos) {
+      nl(t.codigo, e.nl);
+      traduccion(t.codigo, e.es);
+    }
+  }
   for (const p of Object.values(PISTAS_GENERALES)) es('una pista general', p);
   for (const e of diagnosticarEjemplos()) {
     for (const d of e.diagnosticos) {

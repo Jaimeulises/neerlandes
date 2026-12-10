@@ -426,6 +426,69 @@
   font-weight: 600;
 }
 
+/* Reglas */
+.tema summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.tema summary::-webkit-details-marker {
+  display: none;
+}
+
+.tema summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  color: var(--texto-3);
+}
+
+.tema[open] summary::after {
+  content: '−';
+}
+
+.tema__cuerpo {
+  margin-top: 12px;
+}
+
+.tema__ejemplos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tema__ejemplos li {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tema__ejemplos .ejemplo {
+  border-bottom: none;
+}
+
+.tabla-regla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-regla th {
+  text-align: left;
+  color: var(--texto-3);
+  font-weight: 600;
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla-regla td {
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: top;
+}
+
 /* Progreso */
 .barra-grupo {
   height: 8px;

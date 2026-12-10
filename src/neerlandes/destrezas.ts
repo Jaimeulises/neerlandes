@@ -24,15 +24,20 @@ export const DESTREZAS = [
   { id: 'subordinada', nombre: 'Verbo al final en subordinadas', nivel: 'B1', descripcion: '«…omdat ik moe ben», «…dat ik het heb gezien».' },
   { id: 'subordinada-delante', nombre: 'Subordinada delante', nivel: 'B1', descripcion: '«Als het regent, neem ik de tram».' },
   { id: 'pasado', nombre: 'Pasado simple', nivel: 'B1', descripcion: '«werkte, woonden, ging, was».' },
+  { id: 'futuro', nombre: 'Futuro', nivel: 'A2', descripcion: '«Ik ga morgen werken», «Ik zal je helpen».' },
+  { id: 'conectores', nombre: 'Conectores', nivel: 'B1', descripcion: '«want het regent», pero «omdat het regent».' },
+  { id: 'om-te', nombre: '«Om … te» + infinitivo', nivel: 'B1', descripcion: '«Ik spaar om een auto te kopen».' },
+  { id: 'relativas', nombre: 'Relativas', nivel: 'B1', descripcion: '«de vrouw die naast ons woont», «het huis dat ik wil».' },
+  { id: 'er', nombre: '«Er»', nivel: 'B1', descripcion: '«Er is nog tijd», «Vandaag is er markt».' },
 ] as const satisfies readonly Destreza[];
 
 export type IdDestreza = (typeof DESTREZAS)[number]['id'];
 
 /** Lo que hace falta para B2 y la app aún no practica: se enseña en Progreso para no dar una idea falsa del nivel. Cada uno con su código de revisión (T16). */
 export const FALTA_PARA_B2: readonly { readonly codigo: string; readonly texto: string }[] = [
-  { codigo: 'T16', texto: 'Relativas («de man die…», «het huis dat…»)' },
-  { codigo: 'T17', texto: '«Om te» + infinitivo y «te» con los verbos que lo piden' },
-  { codigo: 'T18', texto: '«Er» en todos sus usos' },
+  // T16 eran las relativas: desde que se practican, retirado.
+  { codigo: 'T17', texto: '«Te» con los verbos que lo piden («proberen te», «vergeten te»)' },
+  { codigo: 'T18', texto: '«Er» con preposición y con cantidades («ik denk erover», «ik heb er twee»)' },
   { codigo: 'T19', texto: 'Pasiva («worden, zijn» + participio)' },
   { codigo: 'T20', texto: 'Cuándo pasado simple y cuándo perfectum al contar' },
   { codigo: 'T21', texto: 'Escuchar y responder a velocidad normal' },

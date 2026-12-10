@@ -6,6 +6,7 @@
 
 import { crearAzar, TODAS_LAS_FORMAS, type Ejercicio } from '../motor';
 import { FRASE_DE_PRUEBA } from './audio';
+import { TEMAS_GRAMATICA } from './gramatica/datos';
 import { PISTAS } from './paquete';
 
 const REPETICIONES = [0, 1, 2, 3, 5, 8] as const;
@@ -22,7 +23,8 @@ export function textosDeEjercicio(e: Ejercicio): string[] {
 
 /** Los textos en neerlandés que pueden sonar, sin repetir y ordenados. */
 export function textosEnVozAlta(semillas = 20, primeraSemilla = 1): string[] {
-  const textos = new Set<string>([FRASE_DE_PRUEBA]);
+  // Los ejemplos de la pestaña Reglas, que se pueden escuchar.
+  const textos = new Set<string>([FRASE_DE_PRUEBA, ...TEMAS_GRAMATICA.flatMap((t) => t.ejemplos.map((e) => e.nl))]);
   const conjuntos: ReadonlySet<Ejercicio['forma']>[] = [TODAS_LAS_FORMAS, ...[...TODAS_LAS_FORMAS].map((f) => new Set([f]))];
   for (const pista of PISTAS) {
     const vistos = new Set(pista.elementos.map((e) => e.id));

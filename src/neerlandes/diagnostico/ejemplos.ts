@@ -75,6 +75,16 @@ export const EJEMPLOS_DE_ERROR: readonly EjemploDeError[] = [
   { codigo: 'E41', caso: 'articulo-diminutivo', palabra: 'P18', respuesta: 'de' },
   { codigo: 'E42', caso: 'articulo-het', palabra: 'P21', respuesta: 'de' },
   { codigo: 'E43', caso: 'articulo-de', palabra: 'P20', respuesta: 'het' },
+  { codigo: 'E44', caso: 'om-te-al-final', frase: 'O79', respuesta: 'Ik spaar geld om te kopen een huis' },
+  { codigo: 'E45', caso: 'subordinada-un-verbo', frase: 'O85', respuesta: 'Ik heb een vriend die woont in Utrecht' },
+  { codigo: 'E46', caso: 'subordinada-un-verbo', frase: 'O68', respuesta: 'Ik zet de verwarming aan omdat ik heb het koud' },
+  { codigo: 'E47', caso: 'infinitivo-al-final', frase: 'O73', respuesta: 'Ik zal bellen je morgen' },
+  { codigo: 'E48', caso: 'inversion-delante', frase: 'O94', respuesta: 'Morgen er is een feest bij ons thuis' },
+  { codigo: 'E49', caso: 'relativo-die-dat', frase: 'O86', respuesta: 'We zoeken een appartement die niet te duur is' },
+  { codigo: 'E50', caso: 'relativo-die-dat', frase: 'O87', respuesta: 'Ik heb nog de sleutels dat je me hebt gegeven' },
+  { codigo: 'E51', caso: 'coordinante-orden', frase: 'O65', respuesta: 'Ik neem een jas mee, want het koud is' },
+  { codigo: 'E52', caso: 'om-te-separable', frase: 'O83', respuesta: 'Ik zet een wekker om vroeg te opstaan' },
+  { codigo: 'E53', caso: 'om-te-sin-te', frase: 'O79', respuesta: 'Ik spaar geld om een huis kopen' },
 ];
 
 export interface EjemploDiagnosticado {

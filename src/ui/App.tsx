@@ -1,4 +1,4 @@
-// La app: carga el progreso, enseña Hoy, Progreso o Ajustes, y abre las
+// La app: carga el progreso, enseña Hoy, Reglas, Progreso o Ajustes, y abre las
 // rondas a pantalla completa.
 
 import { useCallback, useMemo, useState, type ReactElement } from 'react';
@@ -13,12 +13,14 @@ import { Boton } from './componentes/Boton';
 import { Ajustes } from './pantallas/Ajustes';
 import { Hoy } from './pantallas/Hoy';
 import { Progreso } from './pantallas/Progreso';
+import { Reglas } from './pantallas/Reglas';
 import { Ronda } from './pantallas/Ronda';
 
-type Pestana = 'hoy' | 'progreso' | 'ajustes';
+type Pestana = 'hoy' | 'reglas' | 'progreso' | 'ajustes';
 
 const PESTANAS: readonly { id: Pestana; nombre: string }[] = [
   { id: 'hoy', nombre: 'Hoy' },
+  { id: 'reglas', nombre: 'Reglas' },
   { id: 'progreso', nombre: 'Progreso' },
   { id: 'ajustes', nombre: 'Ajustes' },
 ];
@@ -110,6 +112,7 @@ export function App({ almacen }: Props): ReactElement {
       <main className="app">
         {aviso}
         {pestana === 'hoy' ? <Hoy pistas={PISTAS} datos={datos.datos} opciones={opciones} onEmpezar={setRonda} /> : null}
+        {pestana === 'reglas' ? <Reglas voz={voz} onPracticar={setRonda} /> : null}
         {pestana === 'progreso' ? <Progreso pistas={PISTAS} datos={datos.datos} niveles={niveles} gruposAbiertos={ajustes.gruposAbiertos} /> : null}
         {pestana === 'ajustes' ? (
           <Ajustes

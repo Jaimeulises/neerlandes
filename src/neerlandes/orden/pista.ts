@@ -112,6 +112,11 @@ export const DESTREZA_DE_GRUPO: Readonly<Record<GrupoOrden, IdDestreza>> = {
   preguntas: 'preguntas',
   subordinada: 'subordinada',
   'subordinada-delante': 'subordinada-delante',
+  conectores: 'conectores',
+  futuro: 'futuro',
+  'om-te': 'om-te',
+  relativas: 'relativas',
+  er: 'er',
 };
 
 const POR_ID = new Map(ELEMENTOS_ORDEN.map((e) => [e.id, e]));
@@ -119,7 +124,7 @@ const POR_ID = new Map(ELEMENTOS_ORDEN.map((e) => [e.id, e]));
 export const orden: Pista<Frase> = {
   id: 'orden',
   nombre: 'Orden de la frase',
-  descripcion: 'Dónde va el verbo: inversión, modales, perfectum, separables, «niet», preguntas y subordinadas.',
+  descripcion: 'Dónde va el verbo: inversión, modales, perfectum, separables, «niet», preguntas, subordinadas, conectores, futuro, «om … te», relativas y «er».',
   grupos: GRUPOS_ORDEN,
   nombresDeGrupo: NOMBRES_GRUPO_ORDEN,
   elementos: ELEMENTOS_ORDEN,

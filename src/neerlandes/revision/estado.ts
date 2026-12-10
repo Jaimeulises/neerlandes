@@ -22,7 +22,7 @@ export function estaRevisado(e: ElementoRevision, registro: Registro): boolean {
   return registro[e.codigo]?.huella === huellaDe(e);
 }
 
-const ORDEN_TIPOS: readonly Tipo[] = ['O', 'R', 'V', 'S', 'P', 'E', 'T'];
+const ORDEN_TIPOS: readonly Tipo[] = ['O', 'R', 'V', 'S', 'P', 'E', 'T', 'G'];
 
 function numero(codigo: string): number {
   return Number(codigo.slice(1));

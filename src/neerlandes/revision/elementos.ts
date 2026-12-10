@@ -1,7 +1,8 @@
 // Todo lo que la app enseña y tiene que revisar una persona nativa, elemento a
 // elemento y cada uno con su código permanente: las frases de orden (O), las
 // reglas (R), los verbos (V), los separables (S), las palabras (P), las
-// explicaciones de errores (E) y los demás textos con neerlandés (T). Los
+// explicaciones de errores (E), los temas de gramática para consultar (G) y los
+// demás textos con neerlandés (T). Los
 // códigos de los datos van en los datos; los de las reglas y los textos, aquí.
 //
 // De cada elemento se guarda solo su contenido: texto de los datos o calculado
@@ -14,6 +15,7 @@ import { alternativas, comoFrase, primera } from '../comun';
 import { DESTREZAS, FALTA_PARA_B2, type IdDestreza } from '../destrezas';
 import { PISTAS_GENERALES } from '../diagnostico';
 import { diagnosticarEjemplos } from '../diagnostico/ejemplos';
+import { TEMAS_GRAMATICA } from '../gramatica/datos';
 import { GRUPOS_ORDEN, NOMBRES_GRUPO_ORDEN, REGLAS_ORDEN, type GrupoOrden } from '../orden/datos';
 import { ELEMENTOS_ORDEN, orden } from '../orden/pista';
 import { SEPARABLES, VERBOS, type DatosVerbo } from '../verbos/datos';
@@ -21,8 +23,8 @@ import { CONSIGNA_AUXILIAR, formaConJij, formasPresente, preguntaPresenteEs, REG
 import { GRUPOS_VOCABULARIO, NOMBRES_GRUPO_VOCABULARIO } from '../vocabulario/datos';
 import { CONSIGNA_ARTICULO, ELEMENTOS_VOCABULARIO, PISTA_ARTICULO, vocabulario } from '../vocabulario/pista';
 
-/** O frases de orden, R reglas, V verbos, S separables, P palabras, E explicaciones de errores, T otros textos. */
-export type Tipo = 'O' | 'R' | 'V' | 'S' | 'P' | 'E' | 'T';
+/** O frases de orden, R reglas, V verbos, S separables, P palabras, E explicaciones de errores, T otros textos, G temas de gramática. */
+export type Tipo = 'O' | 'R' | 'V' | 'S' | 'P' | 'E' | 'T' | 'G';
 
 export interface ContenidoFrase {
   readonly frase: string;
@@ -68,6 +70,15 @@ export interface ContenidoExplicacion {
   readonly diagnosticos: readonly { readonly titulo: string; readonly texto: string; readonly pista?: string }[];
 }
 
+export interface ContenidoGramatica {
+  readonly titulo: string;
+  readonly regla: string;
+  readonly ejemplos: readonly { readonly nl: string; readonly es: string }[];
+  /** La primera fila es la cabecera. */
+  readonly tabla: readonly (readonly string[])[];
+  readonly ojo?: string;
+}
+
 interface Base {
   readonly codigo: string;
   /** El apartado del documento donde va: el grupo, en las frases y las palabras. */
@@ -86,7 +97,8 @@ export type ElementoRevision =
   | (Base & { readonly tipo: 'P'; readonly contenido: ContenidoPalabra })
   /** de: el código del elemento sobre el que va el fallo. */
   | (Base & { readonly tipo: 'E'; readonly de: string; readonly contenido: ContenidoExplicacion })
-  | (Base & { readonly tipo: 'T'; readonly contenido: { readonly texto: string } });
+  | (Base & { readonly tipo: 'T'; readonly contenido: { readonly texto: string } })
+  | (Base & { readonly tipo: 'G'; readonly contenido: ContenidoGramatica });
 
 export const NOMBRES_TIPO: Readonly<Record<Tipo, string>> = {
   O: 'Orden de la frase',
@@ -96,6 +108,7 @@ export const NOMBRES_TIPO: Readonly<Record<Tipo, string>> = {
   P: 'Vocabulario',
   E: 'Explicaciones de errores',
   T: 'Otros textos de la app',
+  G: 'Gramática para consultar',
 };
 
 /** Los códigos de las reglas: no cambian aunque cambie el orden de los grupos. */
@@ -108,6 +121,11 @@ const CODIGOS_REGLAS_ORDEN: Readonly<Record<GrupoOrden, string>> = {
   preguntas: 'R6',
   subordinada: 'R7',
   'subordinada-delante': 'R8',
+  conectores: 'R15',
+  futuro: 'R16',
+  'om-te': 'R17',
+  relativas: 'R18',
+  er: 'R19',
 };
 
 const CODIGOS_REGLAS_VERBOS: Readonly<Record<keyof typeof REGLAS_VERBOS, string>> = {
@@ -145,6 +163,11 @@ const CODIGOS_DESTREZAS: Readonly<Record<IdDestreza, string>> = {
   subordinada: 'T13',
   'subordinada-delante': 'T14',
   pasado: 'T15',
+  futuro: 'T34',
+  conectores: 'T35',
+  'om-te': 'T36',
+  relativas: 'T37',
+  er: 'T38',
 };
 
 function frasesDeOrden(grupo: GrupoOrden): ElementoRevision[] {
@@ -299,6 +322,19 @@ function pistasGenerales(): ElementoRevision[] {
   ].map((t) => ({ ...t, apartado: 'Pistas del primer fallo' }));
 }
 
+/** Los temas de la pestaña Reglas: se leen para aprender, así que van en la fase 1. */
+function gramatica(): ElementoRevision[] {
+  return TEMAS_GRAMATICA.map(
+    (t): ElementoRevision => ({
+      codigo: t.codigo,
+      tipo: 'G',
+      apartado: NOMBRES_TIPO.G,
+      fase: 1,
+      contenido: { titulo: t.titulo, regla: t.regla, ejemplos: t.ejemplos.map((e) => ({ nl: e.nl, es: e.es })), tabla: t.tabla ?? [], ...(t.ojo ? { ojo: t.ojo } : {}) },
+    }),
+  );
+}
+
 function textos(): ElementoRevision[] {
   return [
     ...DESTREZAS.map((d) => texto(CODIGOS_DESTREZAS[d.id], 'Progreso, una regla', `${d.nombre}. ${d.descripcion}`)),
@@ -312,7 +348,8 @@ function textos(): ElementoRevision[] {
 
 /**
  * Todo lo revisable, en el orden en que se revisa: primero lo de la fase 1 (cada grupo de orden con su regla, sus
- * frases y sus explicaciones de errores; después los verbos, los separables y las pistas generales) y al final las
+ * frases y sus explicaciones de errores; después los verbos, los separables, las pistas generales y la gramática para
+ * consultar) y al final las
  * palabras y los demás textos, que pueden esperar a la fase 2.
  */
 export function elementosDeRevision(): ElementoRevision[] {
@@ -324,7 +361,7 @@ export function elementosDeRevision(): ElementoRevision[] {
     return [...bloque, ...errores.filter((e) => e.tipo === 'E' && codigos.has(e.de))];
   });
   const palabrasConErrores = conSusErrores.pop() ?? [];
-  return [...conSusErrores.flat(), ...pistasGenerales(), ...palabrasConErrores, ...textos()];
+  return [...conSusErrores.flat(), ...pistasGenerales(), ...gramatica(), ...palabrasConErrores, ...textos()];
 }
 
 /** El contenido como listas de cadenas, en el orden en que se construye y sin los nombres de los campos. */
